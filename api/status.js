@@ -1,5 +1,6 @@
 // GET /api/status — health/info endpoint. No secrets, no user input echoed.
 const TOOLS = [
+  "Short-Form Clip System (agent skill)",
   "AI Visibility Audit",
   "website-audit-cli",
   "content-system-cli",
