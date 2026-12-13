@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content-to-Client Playbook · Nobir Hossen</title>
+<meta name="description" content="A working playbook by Nobir Hossen. Four systems, Position, Content, Trust, Client, that turn attention into client conversations. Fill it in, download your answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF6A00; --ink:#111111; --gray:#6B7280; --line:#ECECEC;
+    --bg:#FFFFFF; --soft:#FAFAF8; --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Poppins',sans-serif;line-height:1.12;letter-spacing:-.02em}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  .accent{color:var(--orange)}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:880px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .brand{font-family:'Poppins',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em}
+  .brand span{color:var(--orange)}
+  .progress-pill{font-size:13px;font-weight:700;background:var(--ink);color:#fff;padding:6px 14px;border-radius:999px;white-space:nowrap}
+  .progress-track{height:3px;background:var(--line)}
+  .progress-fill{height:100%;width:0;background:var(--orange);transition:width .4s ease}
+
+  /* hero */
+  .hero{padding:84px 0 56px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,6.4vw,62px);font-weight:800;margin-bottom:20px}
+  .hero p.lead{font-size:19px;color:#333;max-width:640px;margin-bottom:28px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .chip{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--soft)}
+  .btn{display:inline-block;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;border-radius:999px;padding:15px 30px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 26px rgba(255,106,0,.28)}
+  .btn-orange:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .hero-note{margin-top:16px;font-size:13.5px;color:var(--gray)}
+
+  /* systems */
+  .system{padding:52px 0;border-top:1px solid var(--line)}
+  .sys-head{display:flex;gap:22px;align-items:flex-start;margin-bottom:10px}
+  .sys-num{font-family:'Poppins',sans-serif;font-weight:800;font-size:54px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--orange)}
+  .sys-head h2{font-size:32px;font-weight:800;margin-bottom:6px}
+  .sys-principle{font-size:16.5px;color:#333;max-width:600px}
+  .sys-why{background:var(--soft);border-left:3px solid var(--orange);border-radius:0 12px 12px 0;padding:16px 20px;margin:24px 0 30px;font-size:15px;color:#333}
+  .field{margin-bottom:24px}
+  .field label{display:block;font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;margin-bottom:4px}
+  .field .hint{font-size:14px;color:var(--gray);margin-bottom:10px}
+  .field textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-size:15.5px;line-height:1.6;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;transition:border-color .15s ease}
+  .field textarea:focus{outline:none;border-color:var(--orange)}
+  .actions{margin-top:30px}
+  .actions h3{font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:14px}
+  .action{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+  .action:hover{border-color:#FFD9BE}
+  .action input{width:20px;height:20px;margin-top:2px;accent-color:var(--orange);cursor:pointer;flex-shrink:0}
+  .action .a-title{font-weight:700;font-size:15.5px}
+  .action .a-desc{font-size:14px;color:var(--gray)}
+  .action.done{background:#FFF6EF;border-color:#FFD9BE}
+  .action.done .a-title{text-decoration:line-through;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+
+  /* finish */
+  .finish{padding:60px 0;border-top:1px solid var(--line);text-align:center}
+  .finish h2{font-size:34px;font-weight:800;margin-bottom:12px}
+  .finish p{color:#333;max-width:560px;margin:0 auto 28px}
+  .finish-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .finish-note{margin-top:18px;font-size:13.5px;color:var(--gray)}
+
+  /* offer */
+  .offer{background:var(--ink);color:#fff;padding:72px 0}
+  .offer .kicker{color:var(--orange)}
+  .offer h2{font-size:clamp(30px,5vw,44px);font-weight:800;margin-bottom:14px}
+  .offer p.lead{color:#C9CDD3;max-width:600px;margin-bottom:38px;font-size:17px}
+  .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:40px}
+  .room{border:1px solid #2A2A2A;border-radius:var(--radius);padding:22px;background:#161616}
+  .room .r-num{font-family:'Poppins',sans-serif;font-weight:800;color:var(--orange);font-size:14px;letter-spacing:.12em;margin-bottom:8px}
+  .room h3{font-size:19px;margin-bottom:8px}
+  .room p{font-size:14px;color:#A7ADB6}
+  .offer .btn-orange{box-shadow:0 10px 26px rgba(255,106,0,.35)}
+  .offer-note{margin-top:16px;font-size:13.5px;color:#8B929C}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);font-size:14px;color:var(--gray)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer a{color:var(--ink);font-weight:600;text-decoration:none}
+  footer a:hover{color:var(--orange)}
+
+  @media print{
+    .topbar,.finish-btns,.offer .btn,.hero .btn{display:none}
+    .system{break-inside:avoid}
+    body{font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">NOBIR HOSSEN <span>·</span> Content-to-Client Playbook</div>
+    <div class="progress-pill" id="progressPill">0 of 20 done</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">A working playbook, not a course</div>
+    <h1>Turn attention into <span class="accent">client conversations.</span></h1>
+    <p class="lead">Most founders do not have a content problem. They have a system problem. This playbook walks you through the four systems I build for founders, coaches and service businesses: Position, Content, Trust, Client. Fill in each field honestly, tick off the actions, then download your answers.</p>
+    <div class="hero-meta">
+      <span class="chip">4 systems</span>
+      <span class="chip">12 fields</span>
+      <span class="chip">20 actions</span>
+      <span class="chip">About 30 minutes</span>
+    </div>
+    <a class="btn btn-orange" href="#position">Start with Position</a>
+    <p class="hero-note">No account. No email wall. Your draft is stored only in this browser, and your answers download as a file you own.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 01 POSITION -->
+  <section class="system" id="position">
+    <div class="sys-head">
+      <div class="sys-num">01</div>
+      <div>
+        <h2>Position</h2>
+        <p class="sys-principle">If people cannot repeat what you do in one sentence, they cannot refer you, remember you, or buy from you.</p>
+      </div>
+    </div>
+    <div class="sys-why">Positioning comes before content. A sharp position makes every post easier to write and every conversation easier to start. A vague one makes good content invisible.</div>
+
+    <div class="field">
+      <label for="f-who">Who exactly do you help?</label>
+      <p class="hint">One audience, named plainly. "Founders" is a start. "Founder-led B2B service businesses" is a position.</p>
+      <textarea id="f-who" data-label="Who exactly do you help?" placeholder="I help..."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-pain">What painful problem do they already feel?</label>
+      <p class="hint">The problem they would pay to remove this month, in their words, not yours.</p>
+      <textarea id="f-pain" data-label="What painful problem do they already feel?" placeholder="They are frustrated because..."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-promise">Your one-line promise</label>
+      <p class="hint">What changes for them because you exist. Mine reads: I build content systems that turn attention into client conversations.</p>
+      <textarea id="f-promise" data-label="Your one-line promise" placeholder="I help [who] get [result] without [pain]."></textarea>
+    </div>
+
+    <div class="actions">
+      <h3>Actions</h3>
+      <label class="action"><input type="checkbox" data-action="Write your one-liner and put it on your profile headline"><span><span class="a-title">Write your one-liner</span><br><span class="a-desc">Put it on your profile headline today, not after the rebrand.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Name one audience and cut the rest for 90 days"><span><span class="a-title">Name one audience</span><br><span class="a-desc">Cut the rest for 90 days. You can widen later from strength.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="List the 3 pains your buyer mentions unprompted"><span><span class="a-title">List 3 real pains</span><br><span class="a-desc">From actual conversations, comments or calls. Not from a brainstorm.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Remove one offer that blurs your position"><span><span class="a-title">Remove one blurring offer</span><br><span class="a-desc">Every extra service taxes the clarity of the main one.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Say your position out loud to one person and watch if they can repeat it"><span><span class="a-title">Test it out loud</span><br><span class="a-desc">If they cannot repeat it back, it is not finished.</span></span></label>
+    </div>
+  </section>
+
+  <!-- 02 CONTENT -->
+  <section class="system" id="content">
+    <div class="sys-head">
+      <div class="sys-num">02</div>
+      <div>
+        <h2>Content</h2>
+        <p class="sys-principle">Content is not posting more. It is saying the right thing, to the right person, often enough to be remembered.</p>
+      </div>
+    </div>
+    <div class="sys-why">Right content makes the audience follow. Every post should do one job: teach something useful, prove something real, or start a conversation. If it does none of the three, it is noise.</div>
+
+    <div class="field">
+      <label for="f-pillars">Your 3 content pillars</label>
+      <p class="hint">Three topics you can speak on for a year without running dry, all tied to the problem you solve.</p>
+      <textarea id="f-pillars" data-label="Your 3 content pillars" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-story">The story only you can tell</label>
+      <p class="hint">Your dead profile, your failed launch, your turning point. Specific beats polished every time.</p>
+      <textarea id="f-story" data-label="The story only you can tell" placeholder="It started when..."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-week">Your next 7 posts</label>
+      <p class="hint">One line each. A hook and a point. If you cannot write the hook, the post is not ready.</p>
+      <textarea id="f-week" data-label="Your next 7 posts" placeholder="Mon: ...&#10;Tue: ..."></textarea>
+    </div>
+
+    <div class="actions">
+      <h3>Actions</h3>
+      <label class="action"><input type="checkbox" data-action="Pick one platform as home base for 90 days"><span><span class="a-title">Pick one home platform</span><br><span class="a-desc">Depth on one beats presence on five.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Write 10 hooks from real buyer pains before writing any post"><span><span class="a-title">Write 10 hooks first</span><br><span class="a-desc">Hooks come from pains, not from inspiration.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Publish one proof post with a real number or screenshot"><span><span class="a-title">Publish one proof post</span><br><span class="a-desc">A real number, a real screenshot, a real result. No decoration.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="End every post with one clear next step"><span><span class="a-title">One next step per post</span><br><span class="a-desc">Comment, follow, save, or message. Pick one, not four.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Spend 20 minutes a day replying and commenting before posting"><span><span class="a-title">Engage before you post</span><br><span class="a-desc">Conversations warm the account that posts then land on.</span></span></label>
+    </div>
+  </section>
+
+  <!-- 03 TRUST -->
+  <section class="system" id="trust">
+    <div class="sys-head">
+      <div class="sys-num">03</div>
+      <div>
+        <h2>Trust</h2>
+        <p class="sys-principle">People do not buy from the loudest account. They buy from the one they believe.</p>
+      </div>
+    </div>
+    <div class="sys-why">Trust is evidence, repeated. Real numbers, real process, real admissions. The moment a claim cannot be checked, it starts costing you instead of helping you.</div>
+
+    <div class="field">
+      <label for="f-evidence">Your evidence record</label>
+      <p class="hint">Results you can stand behind, with dates. If a number has no source, mark it GAP and go earn the source.</p>
+      <textarea id="f-evidence" data-label="Your evidence record" placeholder="Result, number, date, where it can be seen..."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-proof">Where can a stranger verify you in 60 seconds?</label>
+      <p class="hint">Profile, featured section, website, pinned post. List the exact places.</p>
+      <textarea id="f-proof" data-label="Where can a stranger verify you in 60 seconds?" placeholder="LinkedIn featured: ...&#10;Website: ..."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-nextproof">Your next proof action</label>
+      <p class="hint">One result you will create and document in the next 30 days, on purpose.</p>
+      <textarea id="f-nextproof" data-label="Your next proof action" placeholder="In the next 30 days I will..."></textarea>
+    </div>
+
+    <div class="actions">
+      <h3>Actions</h3>
+      <label class="action"><input type="checkbox" data-action="Pin or feature your strongest proof where strangers land first"><span><span class="a-title">Feature your best proof</span><br><span class="a-desc">Where a stranger lands first, not buried in old posts.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Remove or fix every claim you cannot source"><span><span class="a-title">Audit your claims</span><br><span class="a-desc">Unsourced numbers are a liability dressed as marketing.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Show your process once a week, not only outcomes"><span><span class="a-title">Show the process weekly</span><br><span class="a-desc">Process is proof that outcomes were not luck.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Ask one past client or collaborator for a written line you can quote"><span><span class="a-title">Collect one quotable line</span><br><span class="a-desc">Ask directly. Most people say yes when asked plainly.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Admit one real limitation or lesson in public this month"><span><span class="a-title">Admit something real</span><br><span class="a-desc">One honest admission builds more trust than ten wins.</span></span></label>
+    </div>
+  </section>
+
+  <!-- 04 CLIENT -->
+  <section class="system" id="client">
+    <div class="sys-head">
+      <div class="sys-num">04</div>
+      <div>
+        <h2>Client</h2>
+        <p class="sys-principle">Attention that never becomes a conversation is entertainment. Conversations are where clients come from.</p>
+      </div>
+    </div>
+    <div class="sys-why">The last system turns trust into revenue: a clear offer, an easy first step, and follow-up that feels human. Most pipelines leak here, quietly, in unanswered messages.</div>
+
+    <div class="field">
+      <label for="f-offer">Your offer, in one paragraph</label>
+      <p class="hint">Who it is for, what they get, how long it takes, what it costs. If price is missing, say why.</p>
+      <textarea id="f-offer" data-label="Your offer, in one paragraph" placeholder="For [who], I build [what] in [timeframe] for [price]."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-opener">Your conversation opener</label>
+      <p class="hint">The first message you send a new connection. Short, human, about them. No pitch in message one.</p>
+      <textarea id="f-opener" data-label="Your conversation opener" placeholder="hey, thanks for connecting. what are you working on right now?"></textarea>
+    </div>
+    <div class="field">
+      <label for="f-followup">Your follow-up routine</label>
+      <p class="hint">When you check messages, how fast you reply, and what happens after someone shows interest.</p>
+      <textarea id="f-followup" data-label="Your follow-up routine" placeholder="I check messages at... I reply within..."></textarea>
+    </div>
+
+    <div class="actions">
+      <h3>Actions</h3>
+      <label class="action"><input type="checkbox" data-action="Put one clear call link or contact step on your profile"><span><span class="a-title">One clear contact step</span><br><span class="a-desc">If buying requires detective work, it will not happen.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Reply to every genuine comment and message within a day"><span><span class="a-title">Reply within a day</span><br><span class="a-desc">Speed is a trust signal people feel immediately.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Message 5 warm connections this week with no pitch"><span><span class="a-title">Five warm messages</span><br><span class="a-desc">Curiosity first. The pitch earns its place later.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Write your price down where you can say it without flinching"><span><span class="a-title">Say your price plainly</span><br><span class="a-desc">Hidden prices filter for the wrong conversations.</span></span></label>
+      <label class="action"><input type="checkbox" data-action="Track every conversation in one simple list"><span><span class="a-title">Track conversations</span><br><span class="a-desc">Name, date, next step. Memory is not a pipeline.</span></span></label>
+    </div>
+  </section>
+
+  <!-- FINISH -->
+  <section class="finish">
+    <h2>Your playbook, <span class="accent">in your hands.</span></h2>
+    <p>Download your answers as a file you own, or print the whole playbook. Come back and update it as the evidence grows. A playbook you revisit beats a course you finished.</p>
+    <div class="finish-btns">
+      <button class="btn btn-orange" id="downloadBtn">Download my answers</button>
+      <button class="btn btn-dark" onclick="window.print()">Print my playbook</button>
+      <button class="btn btn-ghost" id="resetBtn">Start over</button>
+    </div>
+    <p class="finish-note">Your draft autosaves in this browser only. Nothing is sent anywhere.</p>
+  </section>
+
+</main>
+
+<!-- OFFER -->
+<section class="offer">
+  <div class="wrap">
+    <div class="kicker">Work with Nobir</div>
+    <h2>Pick your room.<br>We build the rest.</h2>
+    <p class="lead">You do not need all four systems rebuilt at once. Pick the room that is leaking most, and we build that system together, then the next.</p>
+    <div class="rooms">
+      <div class="room"><div class="r-num">ROOM 01</div><h3>Position</h3><p>One audience, one problem, one line people can repeat.</p></div>
+      <div class="room"><div class="r-num">ROOM 02</div><h3>Content</h3><p>Pillars, hooks and a weekly rhythm that compounds.</p></div>
+      <div class="room"><div class="r-num">ROOM 03</div><h3>Trust</h3><p>Evidence placed where strangers actually look.</p></div>
+      <div class="room"><div class="r-num">ROOM 04</div><h3>Client</h3><p>Offer, conversations and follow-up that closes.</p></div>
+    </div>
+    <a class="btn btn-orange" href="https://nobirstrategy.online" target="_blank" rel="noopener">Start at nobirstrategy.online</a>
+    <p class="offer-note">Social Media Marketing Strategist · Founder, Growthy Social · Dhaka, Bangladesh</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Nobir Hossen · Content-to-Client Playbook</span>
+    <span>
+      <a href="https://www.linkedin.com/in/nobir-hossen/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://nobirstrategy.online" target="_blank" rel="noopener">nobirstrategy.online</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  const KEY = 'nobir-playbook-v1';
+  const fields = [...document.querySelectorAll('textarea')];
+  const boxes = [...document.querySelectorAll('input[type=checkbox]')];
+  const pill = document.getElementById('progressPill');
+  const fill = document.getElementById('progressFill');
+
+  function save(){
+    const data = {fields:{}, boxes:{}};
+    fields.forEach(f => data.fields[f.id] = f.value);
+    boxes.forEach(b => data.boxes[b.dataset.action] = b.checked);
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+  function load(){
+    try{
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      fields.forEach(f => { if(data.fields && data.fields[f.id]) f.value = data.fields[f.id]; });
+      boxes.forEach(b => { if(data.boxes) b.checked = !!data.boxes[b.dataset.action]; });
+    }catch(e){}
+  }
+  function progress(){
+    const done = boxes.filter(b => b.checked).length;
+    pill.textContent = done + ' of ' + boxes.length + ' done';
+    fill.style.width = (done / boxes.length * 100) + '%';
+    boxes.forEach(b => b.closest('.action').classList.toggle('done', b.checked));
+  }
+  fields.forEach(f => f.addEventListener('input', save));
+  boxes.forEach(b => b.addEventListener('change', () => { save(); progress(); }));
+  load(); progress();
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const systems = [
+      ['01 Position', ['f-who','f-pain','f-promise']],
+      ['02 Content', ['f-pillars','f-story','f-week']],
+      ['03 Trust', ['f-evidence','f-proof','f-nextproof']],
+      ['04 Client', ['f-offer','f-opener','f-followup']]
+    ];
+    let md = '# My Content-to-Client Playbook\n\nBy Nobir Hossen · nobirstrategy.online\n\n';
+    const done = boxes.filter(b => b.checked).length;
+    md += 'Actions done: ' + done + ' of ' + boxes.length + '\n';
+    systems.forEach(([title, ids]) => {
+      md += '\n## ' + title + '\n';
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        md += '\n### ' + el.dataset.label + '\n\n' + (el.value.trim() || 'GAP') + '\n';
+      });
+    });
+    md += '\n## Actions\n\n';
+    boxes.forEach(b => { md += '- [' + (b.checked ? 'x' : ' ') + '] ' + b.dataset.action + '\n'; });
+    const blob = new Blob([md], {type:'text/markdown'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'my-content-to-client-playbook.md';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if(confirm('Clear all answers and start over?')){
+      localStorage.removeItem(KEY);
+      fields.forEach(f => f.value = '');
+      boxes.forEach(b => b.checked = false);
+      progress();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  });
+</script>
+</body>
+</html>
