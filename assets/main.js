@@ -85,3 +85,11 @@
     });
   }
 })();
+
+// External links always open in a new tab; the directory stays open.
+document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+  if (a.hostname && a.hostname !== location.hostname) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+});
