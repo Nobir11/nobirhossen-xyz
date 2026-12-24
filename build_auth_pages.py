@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_pages import page, write, marquee, cta_panel, ALL_RES, esc
 
-VER = "20261224c"
+VER = "20261224d"
 
 def auth_page(path, title, desc, body):
     html = page(path, title, desc, body, "")

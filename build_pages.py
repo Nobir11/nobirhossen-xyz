@@ -128,7 +128,7 @@ def nav(active=""):
 FOOTER = '''<footer>
   <div class="shell footer-grid">
     <div><a class="brand footer-brand" href="/"><span class="brand-mark">N</span><span>Nobir Hossen<small>Growthy Social</small></span></a><p>Social Media Marketing Strategist<br>Founder, Growthy Social<br>Dhaka, Bangladesh</p></div>
-    <nav aria-label="Footer pages"><a href="/about/">About</a><a href="/what-i-do/">What I do</a><a href="/principles/">Principles</a><a href="/resources/">Resources</a><a href="/process/">Process</a><a href="/proof/">Proof</a><a href="/follow/">Follow</a><a href="/login/">Member login</a><a href="/dashboard/">Dashboard</a></nav>
+    <nav aria-label="Footer pages"><a href="/about/">About</a><a href="/what-i-do/">What I do</a><a href="/principles/">Principles</a><a href="/resources/">Resources</a><a href="/process/">Process</a><a href="/proof/">Proof</a><a href="/follow/">Follow</a><a href="/login/">Member login</a><a href="/dashboard/">Dashboard</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
     <div class="footer-links"><a href="mailto:nobir.contact@gmail.com">nobir.contact@gmail.com</a><a href="https://nobirstrategy.online" target="_blank" rel="noopener noreferrer">nobirstrategy.online</a><a href="https://growthysocial.com" target="_blank" rel="noopener noreferrer">growthysocial.com</a><a href="https://github.com/Nobir11" target="_blank" rel="noopener noreferrer">github.com/Nobir11</a></div>
   </div>
   <div class="shell footer-fine"><span>© <span data-year>2026</span> Nobir Hossen</span><span>Content systems that turn attention into trust &amp; client conversations.</span><a href="#top">Back to top ↑</a></div>
@@ -139,7 +139,7 @@ HEAD_TAIL = '''<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://ww
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=20261224c">'''
+<link rel="stylesheet" href="/assets/styles.css?v=20261224d">'''
 
 def page(path, title, desc, body, active="", schema=""):
     url = SITE + path
@@ -173,7 +173,7 @@ def page(path, title, desc, body, active="", schema=""):
 {body}
 </main>
 {FOOTER}
-<script src="/assets/main.js?v=20261224c" defer></script>
+<script src="/assets/main.js?v=20261224d" defer></script>
 </body>
 </html>
 '''
@@ -411,6 +411,101 @@ def resources_index():
     write("/resources/index.html", page("/resources/", "Resources — Tools, Skills & Products | Nobir Hossen",
         "All 11 tools plus assets and products: Growthy Content OS, agent skills, CLI tools, playbook and more, each with its own page.", body, "/resources/"))
 
+def legal_section(num, title, inner):
+    return f'<h2><span class="num">{num}</span>{title}</h2>{inner}'
+
+def legal_pages():
+    mail = '<a href="mailto:nobir.contact@gmail.com">nobir.contact@gmail.com</a>'
+    privacy_body = page_hero("Privacy Policy", "Privacy", 'Privacy Policy<span class="dot">.</span>',
+        "Plain language, no fine-print games: what Google shares when you sign in, what this site stores, and what it never does with your data.",
+        ["Privacy", "Google Sign-In", "Your Data", "No Selling", "Trust"]) + f'''
+<section class="section"><div class="shell"><div class="legal-wrap">
+  <span class="legal-updated reveal">Last updated · December 24, 2026</span>
+  <div class="legal-card reveal">
+  {legal_section("01", "Who runs this site", f"""
+    <p>nobirhossen.xyz is run by <strong>Nobir Hossen</strong>, a Social Media Marketing Strategist based in Dhaka, Bangladesh, and founder of Growthy Social. This is a personal site, not a large company. For anything in this policy, contact {mail}.</p>""")}
+  {legal_section("02", "What Google shares when you sign in", """
+    <p>Member login uses <strong>Sign in with Google</strong>. When you choose to sign in, Google shares only your basic profile with this site:</p>
+    <ul>
+      <li>Your <strong>name</strong></li>
+      <li>Your <strong>email address</strong> (and whether Google has verified it)</li>
+      <li>Your <strong>profile photo</strong> URL</li>
+      <li>A Google account identifier used to recognise your sign-in</li>
+    </ul>
+    <p>This site never sees or receives your Google password. It does not ask for access to your Gmail, Drive, contacts, or any other Google data.</p>""")}
+  {legal_section("03", "How that information is used", """
+    <p>Your name, email and photo are used only to:</p>
+    <ul>
+      <li>Sign you in and show your member dashboard</li>
+      <li>Recognise the site administrator account, which is matched against a private allowlist</li>
+      <li>Reply to you if you contact Nobir directly</li>
+    </ul>
+    <p>There is currently <strong>no member database</strong> on the server. Your profile is carried inside your own signed session cookie (see below), not stored in a database this site controls.</p>""")}
+  {legal_section("04", "The session cookie", """
+    <p>After Google sign-in, the site sets one cookie, <strong>nh_session</strong>, so you stay signed in. It is a signed token containing your name, email, photo URL and member/admin role. It is <strong>HttpOnly</strong> (page scripts cannot read it), sent only over HTTPS, and it <strong>expires after 7 days</strong>. Signing out clears it immediately. This cookie exists only to keep you logged in; it is not used for advertising or cross-site tracking.</p>""")}
+  {legal_section("05", "Bookmarks stay in your browser", """
+    <p>Resources you save on your dashboard are stored in your own browser's local storage, tied to your email address on that device. They are not sent to or stored on the server. Clearing your browser data removes them.</p>""")}
+  {legal_section("06", "What this site does not do", """
+    <ul>
+      <li>Your data is <strong>never sold</strong> or rented to anyone.</li>
+      <li>There are <strong>no ads</strong> on this site.</li>
+      <li>The site code contains <strong>no analytics or advertising tracking scripts</strong>.</li>
+      <li>You will not be added to a mailing list just for signing in.</li>
+    </ul>""")}
+  {legal_section("07", "Hosting and technical logs", """
+    <p>The site is hosted on Vercel. Like almost every host, Vercel's infrastructure may process standard technical data such as IP address, browser type and request logs to serve pages and keep the service secure. Google processes your sign-in under Google's own privacy policy. Pages also load fonts from Google Fonts, and links to GitHub, Gumroad and social profiles lead to services with their own policies.</p>""")}
+  {legal_section("08", "Your choices and data deletion", f"""
+    <p>You can sign out at any time, clear the session cookie and bookmarks in your browser, and revoke this site's access from your Google Account's third-party access settings. To request deletion of any information connected with your sign-in, or to ask what is held about you, email {mail} from the address you signed in with. Because there is no member database, in most cases signing out and revoking Google access removes everything.</p>""")}
+  {legal_section("09", "Children", """
+    <p>This site and its member login are intended for adults and working professionals. It is not directed at children.</p>""")}
+  {legal_section("10", "Changes to this policy", f"""
+    <p>If how data is handled changes, for example if a member database or analytics is added later, this page will be updated and the date above will change. Questions about this policy: {mail}.</p>""")}
+  <div class="legal-note"><p>Short version: Google shares your name, email and photo so you can sign in. A 7-day cookie keeps you logged in. Bookmarks live in your browser. Nothing is sold, and there are no ads or tracking scripts.</p></div>
+  </div>
+</div></div></section>''' + cta_panel()
+    write("/privacy/index.html", page("/privacy/", "Privacy Policy — Nobir Hossen",
+        "How nobirhossen.xyz handles Google sign-in data: name, email and profile photo, a 7-day session cookie, browser-local bookmarks, no selling data, no ads, no tracking scripts.",
+        privacy_body, ""))
+
+    terms_body = page_hero("Terms of Service", "Terms", 'Terms of Service<span class="dot">.</span>',
+        "The simple rules for using this site, its resources and member login. Written plainly, so there are no surprises.",
+        ["Terms", "Resources", "Member Login", "Fair Use", "Trust"]) + f'''
+<section class="section"><div class="shell"><div class="legal-wrap">
+  <span class="legal-updated reveal">Last updated · December 24, 2026</span>
+  <div class="legal-card reveal">
+  {legal_section("01", "About these terms", f"""
+    <p>These terms cover nobirhossen.xyz, run by <strong>Nobir Hossen</strong>, a Social Media Marketing Strategist based in Dhaka, Bangladesh, and founder of Growthy Social. By using this site, its resources, or member login, you agree to these terms. If you do not agree, please do not use the site. Contact: {mail}.</p>""")}
+  {legal_section("02", "Resources and content", """
+    <p>The tools, skills, playbooks and other resources listed here are provided to help you build better content systems. You may use them for your own work and business, following any licence stated on the resource itself. Where a resource is open source, its repository licence (for example MIT) is the licence that applies. Content on this site, including text and design, belongs to Nobir Hossen unless a licence or credit says otherwise; please do not republish it as your own.</p>""")}
+  {legal_section("03", "Member accounts", """
+    <p>Anyone may sign in with a Google account to use the member dashboard. You are responsible for activity under your Google account, so keep your Google account secure. Member access is a convenience for reaching resources and content; it does not create a client relationship, a paid subscription, or a guarantee that any specific resource will remain available.</p>""")}
+  {legal_section("04", "Admin rights", """
+    <p>A separate admin system is reserved for Nobir Hossen. Nobir may change, move or remove any page or resource, update these terms, and restrict or remove member access for anyone who abuses the site, without prior notice. Nothing here obliges Nobir to keep any feature running.</p>""")}
+  {legal_section("05", "Acceptable use", """
+    <p>Please do not:</p>
+    <ul>
+      <li>Try to break, overload, scrape aggressively, or gain unauthorised access to the site, member dashboards, or the admin system</li>
+      <li>Impersonate Nobir Hossen, Growthy Social, or another member</li>
+      <li>Use the resources or content for spam, fraud, or anything unlawful</li>
+      <li>Resell or redistribute paid products in breach of their licence or store terms</li>
+    </ul>""")}
+  {legal_section("06", "Products and external services", """
+    <p>Some resources link to external services such as GitHub, Gumroad and social platforms. Purchases, downloads and accounts on those services are governed by their own terms. Nobir is not responsible for third-party services he does not control.</p>""")}
+  {legal_section("07", "No warranty", """
+    <p>Resources and content are provided <strong>as is</strong>, in good faith and with checked numbers where numbers are shown, but without warranties of any kind. Marketing results depend on your market, offer and execution; nothing on this site guarantees views, followers, clients or revenue. Test tools before relying on them in production.</p>""")}
+  {legal_section("08", "Limitation of liability", """
+    <p>To the extent allowed by law, Nobir Hossen is not liable for indirect or consequential losses arising from using, or being unable to use, this site or its resources. Your remedy for dissatisfaction with the site is to stop using it and, for paid products, to use the refund route of the store you bought from.</p>""")}
+  {legal_section("09", "Privacy", """
+    <p>How sign-in data is handled is explained in the <a href="/privacy/">Privacy Policy</a>, which forms part of these terms.</p>""")}
+  {legal_section("10", "Changes and contact", f"""
+    <p>These terms may be updated as the site grows; the date above will change when they do. Continuing to use the site after an update means you accept the updated terms. Questions: {mail}.</p>""")}
+  <div class="legal-note"><p>Short version: use the resources fairly, respect licences, do not abuse member login, and understand results are never guaranteed. Admin access stays with Nobir.</p></div>
+  </div>
+</div></div></section>''' + cta_panel()
+    write("/terms/index.html", page("/terms/", "Terms of Service — Nobir Hossen",
+        "Terms for using nobirhossen.xyz, its tools and resources, and member Google login: fair use, licences, admin rights, no warranty, and contact details.",
+        terms_body, ""))
+
 def not_found():
     body = page_hero("404", "Page not found", 'This page does not exist<span class="dot">.</span>',
         "The link may be old, or the page may have moved. Everything that exists is one click away.",
@@ -428,7 +523,10 @@ def patch_homepage():
     p = os.path.join(ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
     if 'id="primary-nav"' in s:
-        print("homepage already patched, skipping")
+        s = re.sub(r'<footer>.*?</footer>', FOOTER.replace("\\", "\\\\"), s, count=1, flags=re.S)
+        s = re.sub(r'\?v=20261224[a-z]', '?v=20261224d', s)
+        open(p, "w", encoding="utf-8").write(s)
+        print("homepage footer refreshed")
         return
     # nav -> shared primary nav
     s = re.sub(r'<header class="nav" id="nav">.*?</header>', nav("").replace("\\", "\\\\"), s, count=1, flags=re.S)
@@ -488,7 +586,7 @@ def patch_homepage():
     print("homepage patched")
 
 def sitemap_robots():
-    urls = ["/", "/about/", "/what-i-do/", "/principles/", "/resources/", "/process/", "/proof/", "/follow/"]
+    urls = ["/", "/about/", "/what-i-do/", "/principles/", "/resources/", "/process/", "/proof/", "/follow/", "/privacy/", "/terms/"]
     urls += [f"/resources/{r[0]}/" for r in ALL_RES]
     items = ""
     for u in urls:
@@ -502,6 +600,7 @@ if __name__ == "__main__":
         write(f"/resources/{r[0]}/index.html", detail_page(r))
     resources_index()
     section_pages()
+    legal_pages()
     not_found()
     patch_homepage()
     sitemap_robots()

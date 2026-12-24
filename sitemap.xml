@@ -41,6 +41,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nobirhossen.xyz/privacy/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nobirhossen.xyz/terms/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nobirhossen.xyz/resources/growthy-content-os/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
