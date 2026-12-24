@@ -280,11 +280,25 @@
       link.className = "nav-member";
       link.href = "/dashboard/";
       link.innerHTML = "";
-      if (u.picture) {
+      (function () {
+        function fallback() {
+          var initials = (u.name || u.email || "M").trim().split(/\s+/).slice(0, 2)
+            .map(function (w) { return w.charAt(0).toUpperCase(); }).join("") || "M";
+          var span = document.createElement("span");
+          span.className = "avatar-fallback nav-avatar-fallback";
+          span.textContent = initials;
+          span.setAttribute("aria-hidden", "true");
+          link.insertBefore(span, link.firstChild);
+        }
+        if (!u.picture) { fallback(); return; }
         var img = document.createElement("img");
-        img.src = u.picture; img.alt = ""; img.width = 30; img.height = 30;
+        img.alt = ""; img.width = 30; img.height = 30;
+        img.referrerPolicy = "no-referrer";
+        img.onerror = function () { img.remove(); fallback(); };
+        img.src = u.picture;
         link.appendChild(img);
-      }
+        if (img.complete && img.naturalWidth === 0) { img.remove(); fallback(); }
+      })();
       var span = document.createElement("span");
       span.textContent = first;
       link.appendChild(span);

@@ -127,7 +127,24 @@
       $("#dash-greeting").textContent = "Welcome, " + first + ".";
       $("#dash-email").textContent = u.email;
       $("#dash-role").textContent = u.role === "admin" ? "Admin + Member" : "Member";
-      if (u.picture) { var img = $("#dash-avatar"); img.src = u.picture; img.hidden = false; }
+      (function () {
+        var img = $("#dash-avatar");
+        function fallback() {
+          var initials = (u.name || u.email || "M").trim().split(/\s+/).slice(0, 2)
+            .map(function (w) { return w.charAt(0).toUpperCase(); }).join("") || "M";
+          var span = document.createElement("span");
+          span.className = "dash-avatar avatar-fallback";
+          span.textContent = initials;
+          span.setAttribute("aria-hidden", "true");
+          img.replaceWith(span);
+        }
+        if (!u.picture) { fallback(); return; }
+        img.referrerPolicy = "no-referrer";
+        img.onerror = fallback;
+        img.src = u.picture;
+        img.hidden = false;
+        if (img.complete && img.naturalWidth === 0) fallback();
+      })();
       if (u.role === "admin") $("#dash-admin-link").hidden = false;
       $("#dash-logout").addEventListener("click", logout);
 

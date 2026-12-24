@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_pages import page, write, marquee, cta_panel, ALL_RES, esc
 
-VER = "20261224e"
+VER = "20261224f"
 
 def auth_page(path, title, desc, body):
     html = page(path, title, desc, body, "")
@@ -65,7 +65,7 @@ dash_body = f'''<section class="page-hero auth-hero"><div class="shell">
     <p id="dash-loading" class="auth-note" aria-live="polite">Checking your sign-in…</p>
     <div id="dash-main" hidden>
       <div class="dash-head reveal-hero">
-        <img id="dash-avatar" class="dash-avatar" alt="Your Google profile photo" width="72" height="72" hidden>
+        <img id="dash-avatar" class="dash-avatar" alt="" width="72" height="72" referrerpolicy="no-referrer" hidden>
         <div>
           <h1 class="page-title dash-title" id="dash-greeting">Welcome.</h1>
           <p class="dash-meta"><span id="dash-email"></span> · <span id="dash-role" class="role-pill">Member</span></p>

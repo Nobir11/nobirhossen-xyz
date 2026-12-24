@@ -139,7 +139,7 @@ HEAD_TAIL = '''<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://ww
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=20261224d">'''
+<link rel="stylesheet" href="/assets/styles.css?v=20261224f">'''
 
 def page(path, title, desc, body, active="", schema=""):
     url = SITE + path
@@ -173,7 +173,7 @@ def page(path, title, desc, body, active="", schema=""):
 {body}
 </main>
 {FOOTER}
-<script src="/assets/main.js?v=20261224d" defer></script>
+<script src="/assets/main.js?v=20261224f" defer></script>
 </body>
 </html>
 '''
@@ -524,7 +524,7 @@ def patch_homepage():
     s = open(p, encoding="utf-8").read()
     if 'id="primary-nav"' in s:
         s = re.sub(r'<footer>.*?</footer>', FOOTER.replace("\\", "\\\\"), s, count=1, flags=re.S)
-        s = re.sub(r'\?v=20261224[a-z]', '?v=20261224d', s)
+        s = re.sub(r'\?v=20261224[a-z]', '?v=20261224f', s)
         open(p, "w", encoding="utf-8").write(s)
         print("homepage footer refreshed")
         return
