@@ -161,3 +161,108 @@
     }
   });
 })();
+
+/* ---------- Multi-page interactions ---------- */
+(function () {
+  "use strict";
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menu-btn");
+  var primaryNav = document.getElementById("primary-nav");
+  if (menuBtn && primaryNav) {
+    menuBtn.addEventListener("click", function () {
+      var open = primaryNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("menu-open", open);
+    });
+    primaryNav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        primaryNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && primaryNav.classList.contains("open")) menuBtn.click();
+    });
+  }
+  /* Resources dropdown (touch/click) */
+  document.querySelectorAll(".nav-drop").forEach(function (drop) {
+    var btn = drop.querySelector(".drop-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = drop.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) {
+      if (!drop.contains(e.target)) { drop.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    });
+  });
+  /* Copy buttons */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      function done() {
+        var old = btn.textContent;
+        btn.textContent = "Copied ✓";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+      } else fallback();
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Copy failed"; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+  /* Resources search + filter */
+  var grid = document.getElementById("resource-grid");
+  if (grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".index-card"));
+    var search = document.getElementById("resource-search");
+    var count = document.getElementById("filter-count");
+    var noResults = document.getElementById("no-results");
+    var activeFilter = "all";
+    function apply() {
+      var q = (search.value || "").trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var okKind = activeFilter === "all" || card.getAttribute("data-kind") === activeFilter;
+        var okText = !q || card.getAttribute("data-search").indexOf(q) !== -1;
+        var show = okKind && okText;
+        card.hidden = !show;
+        if (show) { shown++; card.classList.add("in"); }
+      });
+      count.textContent = shown + " of " + cards.length + " resources";
+      noResults.hidden = shown !== 0;
+    }
+    search.addEventListener("input", apply);
+    document.querySelectorAll(".filter-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        activeFilter = btn.getAttribute("data-filter");
+        apply();
+      });
+    });
+    var clear = document.getElementById("clear-search");
+    if (clear) clear.addEventListener("click", function () { search.value = ""; apply(); search.focus(); });
+    apply();
+  }
+  /* Back to top */
+  var toTop = document.getElementById("to-top");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("show", window.scrollY > 700);
+    }, { passive: true });
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+})();
