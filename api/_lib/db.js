@@ -1,23 +1,39 @@
-// Supabase PostgREST helper — server only. Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
-// Service-role key bypasses RLS; it must never reach the browser.
+// Supabase PostgREST helper — server only.
+// Preferred: SUPABASE_URL + SUPABASE_PUBLISHABLE_KEY (public sb_publishable key)
+// + DB_GATEWAY_SECRET (shared secret sent as x-gateway-secret header; RLS
+// policies in supabase/schema.sql allow access only when it matches, so the
+// publishable key alone can read/write nothing). No service_role key needed.
+// Fallback: SUPABASE_SERVICE_ROLE_KEY if set (bypasses RLS, server only).
 const { roleFor } = require("./auth");
 
+function dbMode() {
+  if (!process.env.SUPABASE_URL) return null;
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY) return "service_role";
+  if (process.env.SUPABASE_PUBLISHABLE_KEY && process.env.DB_GATEWAY_SECRET) return "gateway";
+  return null;
+}
+
 function dbConfigured() {
-  return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return dbMode() !== null;
 }
 
 async function sb(path, opts = {}) {
-  if (!dbConfigured()) throw new Error("db_not_configured");
+  const mode = dbMode();
+  if (!mode) throw new Error("db_not_configured");
   const base = process.env.SUPABASE_URL.replace(/\/+$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = mode === "service_role"
+    ? process.env.SUPABASE_SERVICE_ROLE_KEY
+    : process.env.SUPABASE_PUBLISHABLE_KEY;
+  const headers = {
+    apikey: key,
+    Authorization: "Bearer " + key,
+    "Content-Type": "application/json",
+    Prefer: opts.prefer || "return=representation",
+  };
+  if (mode === "gateway") headers["x-gateway-secret"] = process.env.DB_GATEWAY_SECRET;
   const r = await fetch(base + "/rest/v1/" + path, {
     method: opts.method || "GET",
-    headers: {
-      apikey: key,
-      Authorization: "Bearer " + key,
-      "Content-Type": "application/json",
-      Prefer: opts.prefer || "return=representation",
-    },
+    headers,
     body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
   });
   const text = await r.text();
@@ -113,6 +129,6 @@ const RESOURCE_SLUGS = new Set(RESOURCES.map((r) => r[0]));
 const resourceName = (slug) => (RESOURCES.find((r) => r[0] === slug) || [])[1] || slug;
 
 module.exports = {
-  dbConfigured, sb, enc, normEmail, getProfileByEmail, upsertOnLogin, audit,
+  dbConfigured, dbMode, sb, enc, normEmail, getProfileByEmail, upsertOnLogin, audit,
   rateLimited, clientIp, readBody, RESOURCES, RESOURCE_SLUGS, resourceName,
 };

@@ -1,6 +1,6 @@
 // GET /api/auth/admin — admin-only system status. No secrets, real DB state.
 const { sessionFromRequest, configured, json } = require("../_lib/auth");
-const { dbConfigured, sb } = require("../_lib/db");
+const { dbConfigured, dbMode, sb } = require("../_lib/db");
 
 module.exports = async (req, res) => {
   if (req.method !== "GET" && req.method !== "HEAD") {
@@ -26,7 +26,10 @@ module.exports = async (req, res) => {
       sessionSecretSet: Boolean(process.env.SESSION_SECRET),
       adminAllowlistSet: Boolean(process.env.ADMIN_EMAILS),
       supabaseUrlSet: Boolean(process.env.SUPABASE_URL),
-      supabaseKeySet: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+      supabasePublishableKeySet: Boolean(process.env.SUPABASE_PUBLISHABLE_KEY),
+      dbGatewaySecretSet: Boolean(process.env.DB_GATEWAY_SECRET),
+      supabaseKeySet: Boolean(process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY),
+      dbMode: dbMode(),
       emailSendingSet: Boolean(process.env.RESEND_API_KEY),
       tools: 11,
       resources: 16,

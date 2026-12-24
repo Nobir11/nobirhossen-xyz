@@ -1,6 +1,10 @@
 -- nobirhossen.xyz member system schema
--- Run once in Supabase SQL Editor. Server APIs use the service-role key only;
--- RLS is enabled with NO public policies, so anon/authenticated keys can read nothing.
+-- Run once in Supabase SQL Editor. Server APIs use the PUBLIC publishable key
+-- plus a shared DB_GATEWAY_SECRET sent as the x-gateway-secret header.
+-- RLS policies below allow access ONLY when that header matches the secret
+-- substituted for __DB_GATEWAY_SECRET__ at run time (never commit the real
+-- secret). Without the header, anon/authenticated can read/write nothing.
+-- No service_role key is needed in Vercel.
 
 create extension if not exists pgcrypto;
 
@@ -65,5 +69,35 @@ alter table public.access_grants enable row level security;
 alter table public.invites enable row level security;
 alter table public.admin_audit enable row level security;
 
--- Intentionally no policies: only the server-side service-role key
--- (SUPABASE_SERVICE_ROLE_KEY in Vercel env, never in the browser) can access data.
+-- Gateway policies: full access only when the request carries the shared
+-- secret header. Replace __DB_GATEWAY_SECRET__ with the real secret (same
+-- value as DB_GATEWAY_SECRET in Vercel env) when running this in the SQL
+-- Editor. The real secret must never be committed to the repo.
+grant select, insert, update, delete on public.profiles to anon, authenticated;
+grant select, insert, update, delete on public.access_grants to anon, authenticated;
+grant select, insert, update, delete on public.invites to anon, authenticated;
+grant select, insert, update, delete on public.admin_audit to anon, authenticated;
+
+drop policy if exists gateway_all on public.profiles;
+create policy gateway_all on public.profiles
+  for all to anon, authenticated
+  using (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__')
+  with check (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__');
+
+drop policy if exists gateway_all on public.access_grants;
+create policy gateway_all on public.access_grants
+  for all to anon, authenticated
+  using (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__')
+  with check (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__');
+
+drop policy if exists gateway_all on public.invites;
+create policy gateway_all on public.invites
+  for all to anon, authenticated
+  using (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__')
+  with check (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__');
+
+drop policy if exists gateway_all on public.admin_audit;
+create policy gateway_all on public.admin_audit
+  for all to anon, authenticated
+  using (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__')
+  with check (coalesce(current_setting('request.headers', true)::json->>'x-gateway-secret', '') = '__DB_GATEWAY_SECRET__');
