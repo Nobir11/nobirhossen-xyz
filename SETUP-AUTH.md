@@ -1,49 +1,38 @@
-# Google Member Login + Admin — Setup (nobirhossen.xyz)
+# Member + Admin System — Setup (nobirhossen.xyz)
 
-Code is live-ready. Login activates when 3 environment variables are set in Vercel.
-Until then `/login/` honestly shows "Login setup is finishing" — no fake login.
+Live architecture:
+- `/login/` Google OAuth redirect flow (no third-party script), server verifies ID token
+- `/dashboard/` member profile (mandatory phone/profession/about), granted access, saved, all resources
+- `/admin/` admin-only: members list/search/detail, add/remove/restore, grant/revoke resource,
+  send access/invite, system status, quick links. Normal members never see any admin link.
+- Roles server-side only from `ADMIN_EMAILS`. Removed members cannot sign in.
+- APIs: `/api/profile`, `/api/my-access`, `/api/admin/members`, `/api/admin/member-action`,
+  `/api/auth/google|me|config|logout|admin`. Admin APIs 403 for members, audit-logged.
 
-## Architecture
-- `/login/` — Google Identity Services button (client ID from `GET /api/auth/config`)
-- `POST /api/auth/google` — server verifies the Google ID token (JWKS signature,
-  issuer, audience, expiry, verified email), then sets a signed session cookie
-  (HS256 JWT, httpOnly + Secure + SameSite=Lax, 7 days)
-- `GET /api/auth/me` — member profile + role, or 401
-- `POST /api/auth/logout` — clears the session cookie
-- `GET /api/auth/admin` — admin-only system status (403 for members)
-- `/dashboard/` — member hub (all resources, saved items per member email)
-- `/admin/` — separate admin system (allowlist only)
-- Roles are decided server-side only: any Google account = member;
-  email in `ADMIN_EMAILS` = admin. No client secret is needed for this flow.
-- No member database yet (phase 2): member list/counts are not shown or invented.
+## Env vars (Vercel → nobirhossen-xyz → Settings → Environment Variables, Production+Preview, redeploy)
+Already set: `GOOGLE_CLIENT_ID`, `SESSION_SECRET`, `ADMIN_EMAILS`
+(nobir.contact@gmail.com, nobirdhaka610@gmail.com, nobirhossen075@gmail.com)
 
-## Step 1 — Create the Google OAuth client (Nobir, ~5 minutes, his own sign-in)
-1. Open https://console.cloud.google.com/apis/credentials and sign in with the
-   Google account that should own the app (recommended: nobir.contact@gmail.com).
-2. Create/select a project, e.g. `nobirhossen-xyz`.
-3. Configure the OAuth consent screen: External, app name `Nobir Hossen`,
-   support email = your email, developer contact = your email. Publish it
-   (or add test users while in Testing).
-4. Create credentials → OAuth client ID → Web application.
-   Name: `nobirhossen.xyz web`.
-   Authorized JavaScript origins:
-   - `https://nobirhossen.xyz`
-   - `https://www.nobirhossen.xyz`
-   Authorized redirect URIs: none needed for this flow.
-5. Copy the Client ID (ends with `.apps.googleusercontent.com`).
-   The client secret is NOT needed by this site — do not paste it anywhere here.
+Still needed for member database:
+- `SUPABASE_URL` = https://<project-ref>.supabase.co
+- `SUPABASE_SERVICE_ROLE_KEY` = service_role key (server only, never browser/chat/repo)
+Optional email sending:
+- `RESEND_API_KEY`, `RESEND_FROM` (verified sender). Without it invites are recorded
+  as `queued` and access is still granted; no email is claimed sent.
 
-## Step 2 — Set Vercel environment variables
-Vercel → project `nobirhossen-xyz` → Settings → Environment Variables
-(Production + Preview), then redeploy:
-- `GOOGLE_CLIENT_ID` = the Client ID from Step 1
-- `SESSION_SECRET` = a long random string (32+ characters; generate one and
-  paste it only into Vercel, never into chat or the repo)
-- `ADMIN_EMAILS` = `nobir.contact@gmail.com` (comma-separated for more admins)
+## Supabase steps
+1. Create/select project, open SQL Editor, run `supabase/schema.sql` once
+   (profiles, access_grants, invites, admin_audit; RLS on, no public policies).
+2. Project Settings → API: copy Project URL + service_role key into Vercel env above.
+3. Redeploy. Verify: admin `/admin/` shows Member database = Connected,
+   member login creates a profile row, profile save works.
 
-## Step 3 — Verify
-1. Open https://nobirhossen.xyz/login/ — the Google button appears.
-2. Sign in with any Google account → lands on `/dashboard/` with name/photo.
-3. Sign in with an `ADMIN_EMAILS` account → nav shows Admin, `/admin/` opens.
-4. A non-admin member opening `/admin/` sees Access denied.
-5. Sign out → `/dashboard/` redirects back to `/login/`.
+## Profile picture
+Compressed square data URL (512px JPEG, <=300KB) stored in `profiles.picture_url`.
+No Storage bucket needed; can migrate to Supabase Storage later.
+
+## Security notes
+- Session cookie httpOnly+Secure+SameSite=Lax, 7 days; role re-derived every request.
+- CSP allows Google profile images only (`*.googleusercontent.com`); frame-ancestors none.
+- Basic in-memory rate limits on auth/profile/admin POSTs (per warm instance).
+- Service-role key bypasses RLS: keep it only in Vercel env.

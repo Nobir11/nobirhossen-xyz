@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=20261224f">
+<link rel="stylesheet" href="/assets/styles.css?v=20261224g">
 
 </head>
 <body id="top">
@@ -74,12 +74,13 @@
       <li>Sign you in and show your member dashboard</li>
       <li>Recognise the site administrator account, which is matched against a private allowlist</li>
       <li>Reply to you if you contact Nobir directly</li>
+      <li>Show your member profile to Nobir in his private admin system</li>
     </ul>
-    <p>There is currently <strong>no member database</strong> on the server. Your profile is carried inside your own signed session cookie (see below), not stored in a database this site controls.</p>
+    <p>When you sign in, a member profile is stored in a private database (Supabase) controlled by Nobir: your name, email, photo, sign-in dates, any profile details you choose to add (such as phone, profession and about), and any resource access granted to you. It is <strong>never public</strong> and never sold. Only Nobir's admin account can see member details.</p>
   <h2><span class="num">04</span>The session cookie</h2>
     <p>After Google sign-in, the site sets one cookie, <strong>nh_session</strong>, so you stay signed in. It is a signed token containing your name, email, photo URL and member/admin role. It is <strong>HttpOnly</strong> (page scripts cannot read it), sent only over HTTPS, and it <strong>expires after 7 days</strong>. Signing out clears it immediately. This cookie exists only to keep you logged in; it is not used for advertising or cross-site tracking.</p>
-  <h2><span class="num">05</span>Bookmarks stay in your browser</h2>
-    <p>Resources you save on your dashboard are stored in your own browser's local storage, tied to your email address on that device. They are not sent to or stored on the server. Clearing your browser data removes them.</p>
+  <h2><span class="num">05</span>Your profile and bookmarks</h2>
+    <p>Profile details you add on your dashboard (contact number, profession, about, photo and optional fields) are stored in the member database so Nobir can know who his members are and grant the right access. Contact number, profession and about are mandatory to complete your profile; everything else is optional. Resources you save (bookmarks) stay in your own browser's local storage on that device.</p>
   <h2><span class="num">06</span>What this site does not do</h2>
     <ul>
       <li>Your data is <strong>never sold</strong> or rented to anyone.</li>
@@ -90,12 +91,12 @@
   <h2><span class="num">07</span>Hosting and technical logs</h2>
     <p>The site is hosted on Vercel. Like almost every host, Vercel's infrastructure may process standard technical data such as IP address, browser type and request logs to serve pages and keep the service secure. Google processes your sign-in under Google's own privacy policy. Pages also load fonts from Google Fonts, and links to GitHub, Gumroad and social profiles lead to services with their own policies.</p>
   <h2><span class="num">08</span>Your choices and data deletion</h2>
-    <p>You can sign out at any time, clear the session cookie and bookmarks in your browser, and revoke this site's access from your Google Account's third-party access settings. To request deletion of any information connected with your sign-in, or to ask what is held about you, email <a href="mailto:nobir.contact@gmail.com">nobir.contact@gmail.com</a> from the address you signed in with. Because there is no member database, in most cases signing out and revoking Google access removes everything.</p>
+    <p>You can sign out at any time, clear the session cookie and bookmarks in your browser, and revoke this site's access from your Google Account's third-party access settings. To request deletion of any information connected with your sign-in, or to ask what is held about you, email <a href="mailto:nobir.contact@gmail.com">nobir.contact@gmail.com</a> from the address you signed in with. On request, Nobir will delete your member profile and access grants from the database.</p>
   <h2><span class="num">09</span>Children</h2>
     <p>This site and its member login are intended for adults and working professionals. It is not directed at children.</p>
   <h2><span class="num">10</span>Changes to this policy</h2>
     <p>If how data is handled changes, for example if a member database or analytics is added later, this page will be updated and the date above will change. Questions about this policy: <a href="mailto:nobir.contact@gmail.com">nobir.contact@gmail.com</a>.</p>
-  <div class="legal-note"><p>Short version: Google shares your name, email and photo so you can sign in. A 7-day cookie keeps you logged in. Bookmarks live in your browser. Nothing is sold, and there are no ads or tracking scripts.</p></div>
+  <div class="legal-note"><p>Short version: Google shares your name, email and photo so you can sign in. Your member profile is stored privately for Nobir's admin system, never public, never sold. A 7-day cookie keeps you logged in. No ads, no tracking scripts.</p></div>
   </div>
 </div></div></section><section class="section cta-section"><div class="shell"><div class="cta-panel reveal">
       <p>Want this system on your brand?</p>
@@ -111,6 +112,6 @@
   <div class="shell footer-fine"><span>© <span data-year>2026</span> Nobir Hossen</span><span>Content systems that turn attention into trust &amp; client conversations.</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/main.js?v=20261224f" defer></script>
+<script src="/assets/main.js?v=20261224g" defer></script>
 </body>
 </html>

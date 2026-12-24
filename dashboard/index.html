@@ -5,23 +5,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Member Dashboard — Nobir Hossen</title>
-<meta name="description" content="Your member dashboard: all tools, assets and content, plus your saved resources.">
+<meta name="description" content="Your member dashboard: profile, granted access, saved items and all tools and assets.">
 <link rel="canonical" href="https://nobirhossen.xyz/dashboard/">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nobir Hossen">
 <meta property="og:title" content="Member Dashboard — Nobir Hossen">
-<meta property="og:description" content="Your member dashboard: all tools, assets and content, plus your saved resources.">
+<meta property="og:description" content="Your member dashboard: profile, granted access, saved items and all tools and assets.">
 <meta property="og:url" content="https://nobirhossen.xyz/dashboard/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Member Dashboard — Nobir Hossen">
-<meta name="twitter:description" content="Your member dashboard: all tools, assets and content, plus your saved resources.">
+<meta name="twitter:description" content="Your member dashboard: profile, granted access, saved items and all tools and assets.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF6A00'/%3E%3Ccircle cx='47' cy='17' r='7' fill='%23111111'/%3E%3Ctext x='29' y='46' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=20261224f">
+<link rel="stylesheet" href="/assets/styles.css?v=20261224g">
 
 </head>
 <body id="top">
@@ -47,6 +47,7 @@
   <p class="eyebrow reveal-hero">Member dashboard</p>
   <div id="dashboard-root">
     <p id="dash-loading" class="auth-note" aria-live="polite">Checking your sign-in…</p>
+    <p id="dash-removed" class="auth-error" role="alert" hidden>This member account has been removed by the admin. Contact nobir.contact@gmail.com if you believe this is a mistake.</p>
     <div id="dash-main" hidden>
       <div class="dash-head reveal-hero">
         <img id="dash-avatar" class="dash-avatar" alt="" width="72" height="72" referrerpolicy="no-referrer" hidden>
@@ -59,83 +60,170 @@
           <button id="dash-logout" class="button button-dark" type="button">Sign out</button>
         </div>
       </div>
+      <div class="profile-progress reveal" id="profile-progress-box">
+        <div class="profile-progress-head"><strong>Your profile</strong><span id="profile-progress-text">…</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Profile completion" aria-valuemin="0" aria-valuemax="100" id="profile-progressbar"><span id="profile-progress-fill"></span></div>
+        <p class="auth-note" id="profile-progress-hint">Complete your profile so Nobir knows who you are and how to help.</p>
+      </div>
     </div>
   </div>
 </div></section>
-<section class="section auth-section"><div class="shell">
+<section class="section auth-section" id="dash-sections" hidden><div class="shell">
+  <div class="section-label reveal"><span>Your profile</span><span>* mandatory</span></div>
+  <form id="profile-form" class="profile-form reveal" novalidate>
+    <p id="profile-db-note" class="auth-setup" hidden><strong>Database connecting.</strong> Profile saving activates once the member database is connected. You can still browse and save resources below.</p>
+    <div class="profile-photo-row">
+      <img id="pf-photo-preview" class="dash-avatar" alt="" width="88" height="88" referrerpolicy="no-referrer" hidden>
+      <span id="pf-photo-fallback" class="dash-avatar avatar-fallback" aria-hidden="true">M</span>
+      <div>
+        <label class="button button-line photo-btn">Upload profile picture
+          <input id="pf-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
+        <p class="auth-note">Square crop is automatic. JPG, PNG or WebP, compressed for you.</p>
+      </div>
+    </div>
+    <fieldset><legend>Contact &amp; work</legend><div class="form-grid">
+      <label class="form-field"><span>Full name</span>
+      <input id="pf-name" name="name" type="text" placeholder="Your name" autocomplete="off"></label>
+      <label class="form-field"><span>Contact number <b class="req" aria-hidden="true">*</b></span>
+      <input id="pf-phone" name="phone" type="tel" placeholder="+880 1XXX-XXXXXX" autocomplete="off" required><small>Mandatory. Only Nobir sees this.</small></label>
+      <label class="form-field"><span>Profession <b class="req" aria-hidden="true">*</b></span>
+      <input id="pf-profession" name="profession" type="text" placeholder="e.g. Founder, Coach, Marketer" autocomplete="off" required><small>Mandatory. What you do.</small></label>
+      <label class="form-field"><span>Company / brand</span>
+      <input id="pf-company" name="company" type="text" placeholder="Where you work" autocomplete="off"></label>
+      <label class="form-field"><span>Website</span>
+      <input id="pf-website" name="website" type="url" placeholder="https://your-site.com" autocomplete="off"></label>
+      <label class="form-field"><span>City</span>
+      <input id="pf-city" name="city" type="text" placeholder="Your city" autocomplete="off"></label>
+      <label class="form-field"><span>Country</span>
+      <input id="pf-country" name="country" type="text" placeholder="Your country" autocomplete="off"></label>
+    </div></fieldset>
+    <fieldset><legend>About you</legend>
+      <label class="form-field"><span>About you <b class="req" aria-hidden="true">*</b></span>
+        <textarea id="pf-about" name="about" rows="4" required placeholder="Who you are, what you are building, what you need help with…"></textarea>
+        <small>Mandatory. A few honest lines beat a perfect bio.</small></label>
+      <div class="form-grid">
+      <label class="form-field"><span>Skills</span>
+      <input id="pf-skills" name="skills" type="text" placeholder="e.g. Content, Sales, Design" autocomplete="off"></label>
+      <label class="form-field"><span>Interests</span>
+      <input id="pf-interests" name="interests" type="text" placeholder="e.g. AI tools, Personal branding" autocomplete="off"></label>
+      </div>
+      <label class="form-field"><span>Your goal here</span>
+        <textarea id="pf-goals" name="goals" rows="3" placeholder="What do you want from these resources?"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Social profiles <small>(optional)</small></legend><div class="form-grid">
+      <label class="form-field"><span>LinkedIn</span>
+      <input id="pf-social-linkedin" name="social-linkedin" type="text" placeholder="linkedin.com/in/you" autocomplete="off"></label>
+      <label class="form-field"><span>Threads</span>
+      <input id="pf-social-threads" name="social-threads" type="text" placeholder="@you" autocomplete="off"></label>
+      <label class="form-field"><span>Instagram</span>
+      <input id="pf-social-instagram" name="social-instagram" type="text" placeholder="@you" autocomplete="off"></label>
+      <label class="form-field"><span>X</span>
+      <input id="pf-social-x" name="social-x" type="text" placeholder="@you" autocomplete="off"></label>
+      <label class="form-field"><span>Facebook</span>
+      <input id="pf-social-facebook" name="social-facebook" type="text" placeholder="facebook.com/you" autocomplete="off"></label>
+      <label class="form-field"><span>YouTube</span>
+      <input id="pf-social-youtube" name="social-youtube" type="text" placeholder="youtube.com/@you" autocomplete="off"></label>
+      <label class="form-field"><span>GitHub</span>
+      <input id="pf-social-github" name="social-github" type="text" placeholder="github.com/you" autocomplete="off"></label>
+    </div></fieldset>
+    <p id="profile-error" class="auth-error" role="alert" hidden></p>
+    <p id="profile-success" class="auth-success" role="status" hidden>Profile saved ✓ Nobir can now see your details in his system.</p>
+    <button class="button button-dark" type="submit" id="profile-save">Save profile</button>
+  </form>
+
+  <div class="section-label reveal"><span>Access granted to you</span><span id="dash-grants-count"></span></div>
+  <div id="dash-grants" class="saved-row"></div>
+  <p id="dash-grants-empty" class="auth-note">No special access granted yet. When Nobir grants you a resource, it appears here.</p>
+
   <div class="section-label reveal"><span>Saved by you</span><span id="dash-saved-count">0 saved</span></div>
   <div id="dash-saved" class="saved-row"></div>
   <p id="dash-saved-empty" class="auth-note">Nothing saved yet. Tap Save on any resource below and it will live here.</p>
   <div class="section-label reveal"><span>Member hub</span><span>All tools, assets &amp; content</span></div>
-  <div class="dash-grid"><article class="dash-card reveal" data-resource="growthy-content-os">
-      <span>Flagship · 36 Agent Skills · Free</span><strong>Growthy Content OS</strong><em>36 agent skills that turn attention into trust and client conversations.</em>
+  <div class="dash-grid"><article class="dash-card themed reveal" data-resource="growthy-content-os">
+      <span class="theme-icon theme-orbit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.6"/><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(60 12 12)"/></svg></span><span>Flagship · 36 Agent Skills · Free</span><strong>Growthy Content OS</strong><em>36 agent skills that turn attention into trust and client conversations.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Position the brand</span></li><li><b>2</b><span>Run 36 skills as one system</span></li><li><b>3</b><span>Turn attention into conversations</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/growthy-content-os/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="short-form-clip-system">
-      <span>Agent Skill v2.0 · Free</span><strong>Short-Form Clip System</strong><em>A complete short-form editing system for Claude and every AI agent.</em>
+    </article><article class="dash-card themed reveal" data-resource="short-form-clip-system">
+      <span class="theme-icon theme-film" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/></svg></span><span>Agent Skill v2.0 · Free</span><strong>Short-Form Clip System</strong><em>A complete short-form editing system for Claude and every AI agent.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Mine hook-scored moments</span></li><li><b>2</b><span>Cut for retention + captions</span></li><li><b>3</b><span>Ship platform variants</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/short-form-clip-system/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="scroll-stopping-design">
-      <span>Agent Skill · Free</span><strong>Scroll-Stopping Design</strong><em>Result-driven social media and ad design, scored before it ships.</em>
+    </article><article class="dash-card themed reveal" data-resource="scroll-stopping-design">
+      <span class="theme-icon theme-poster" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3.4"/><path d="M7 17h10"/></svg></span><span>Agent Skill · Free</span><strong>Scroll-Stopping Design</strong><em>Result-driven social media and ad design, scored before it ships.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Pick a proven pattern</span></li><li><b>2</b><span>Design with triggers</span></li><li><b>3</b><span>Score before it ships</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/scroll-stopping-design/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="ai-visibility-audit">
-      <span>Live API · Live tool</span><strong>AI Visibility Audit</strong><em>See how visible your brand is to AI answers.</em>
+    </article><article class="dash-card themed reveal" data-resource="ai-visibility-audit">
+      <span class="theme-icon theme-radar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 12L19 5"/><path d="M5.6 18.4a9 9 0 1 1 12.8 0"/></svg></span><span>Live API · Live tool</span><strong>AI Visibility Audit</strong><em>See how visible your brand is to AI answers.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Enter your brand/site</span></li><li><b>2</b><span>AI checks what it can find</span></li><li><b>3</b><span>See what it can cite</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/ai-visibility-audit/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="website-audit-cli">
-      <span>GitHub · npm soon</span><strong>website-audit-cli</strong><em>Audit any public website URL from the command line.</em>
+    </article><article class="dash-card themed reveal" data-resource="website-audit-cli">
+      <span class="theme-icon theme-terminal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span><span>GitHub · npm soon</span><strong>website-audit-cli</strong><em>Audit any public website URL from the command line.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Run one command</span></li><li><b>2</b><span>Checks SEO, OG, links</span></li><li><b>3</b><span>Scored report out</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/website-audit-cli/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="content-system-cli">
-      <span>GitHub · npm soon</span><strong>content-system-cli</strong><em>Generate a complete content system for a business from the command line.</em>
+    </article><article class="dash-card themed reveal" data-resource="content-system-cli">
+      <span class="theme-icon theme-grid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><span>GitHub · npm soon</span><strong>content-system-cli</strong><em>Generate a complete content system for a business from the command line.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Describe the business</span></li><li><b>2</b><span>Get pillars + hooks</span></li><li><b>3</b><span>30-day calendar ready</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/content-system-cli/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="thread-splitter">
-      <span>GitHub · npm soon</span><strong>thread-splitter</strong><em>Split long text into Threads-safe and X-safe chunks, sentence-aware.</em>
+    </article><article class="dash-card themed reveal" data-resource="thread-splitter">
+      <span class="theme-icon theme-split" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/><path d="M18 10l2 2-2 2"/></svg></span><span>GitHub · npm soon</span><strong>thread-splitter</strong><em>Split long text into Threads-safe and X-safe chunks, sentence-aware.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Paste long text</span></li><li><b>2</b><span>Sentence-aware packing</span></li><li><b>3</b><span>Threads/X-safe chunks</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/thread-splitter/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="hook-scorer">
-      <span>GitHub · npm soon</span><strong>hook-scorer</strong><em>Score a social-media hook from 0 to 100, with one concrete fix.</em>
+    </article><article class="dash-card themed reveal" data-resource="hook-scorer">
+      <span class="theme-icon theme-gauge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.6"/></svg></span><span>GitHub · npm soon</span><strong>hook-scorer</strong><em>Score a social-media hook from 0 to 100, with one concrete fix.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Paste your hook</span></li><li><b>2</b><span>Scored 0–100</span></li><li><b>3</b><span>One concrete fix</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/hook-scorer/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="content-calendar-generator">
-      <span>GitHub</span><strong>content-calendar-generator</strong><em>Generate a 30-day content calendar from pillars, cadence and a start date.</em>
+    </article><article class="dash-card themed reveal" data-resource="content-calendar-generator">
+      <span class="theme-icon theme-calendar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.3"/><circle cx="12" cy="14.5" r="1.3"/><circle cx="15.5" cy="14.5" r="1.3"/></svg></span><span>GitHub</span><strong>content-calendar-generator</strong><em>Generate a 30-day content calendar from pillars, cadence and a start date.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Set pillars + cadence</span></li><li><b>2</b><span>Pick a start date</span></li><li><b>3</b><span>30 days, table + CSV</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/content-calendar-generator/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="linkedin-text-formatter">
-      <span>GitHub</span><strong>linkedin-text-formatter</strong><em>Convert Markdown to LinkedIn and Threads-safe plain text.</em>
+    </article><article class="dash-card themed reveal" data-resource="linkedin-text-formatter">
+      <span class="theme-icon theme-type" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M12 5v14M9 19h6"/></svg></span><span>GitHub</span><strong>linkedin-text-formatter</strong><em>Convert Markdown to LinkedIn and Threads-safe plain text.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Write in Markdown</span></li><li><b>2</b><span>Convert formatting</span></li><li><b>3</b><span>Paste clean on LinkedIn</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/linkedin-text-formatter/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="og-meta-checker">
-      <span>GitHub</span><strong>og-meta-checker</strong><em>Report which Open Graph and Twitter Card tags are present vs missing.</em>
+    </article><article class="dash-card themed reveal" data-resource="og-meta-checker">
+      <span class="theme-icon theme-tag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="8" cy="9" r="1.8"/></svg></span><span>GitHub</span><strong>og-meta-checker</strong><em>Report which Open Graph and Twitter Card tags are present vs missing.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Fetch any URL</span></li><li><b>2</b><span>OG + Twitter tags listed</span></li><li><b>3</b><span>Pass/fail summary</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/og-meta-checker/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="content-to-client-playbook">
-      <span>Working playbook · Interactive</span><strong>Content-to-Client Playbook</strong><em>Four systems — Position, Content, Trust, Client — that turn attention into client conversations.</em>
+    </article><article class="dash-card themed reveal" data-resource="content-to-client-playbook">
+      <span class="theme-icon theme-book" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M8 8h7M8 12h5"/></svg></span><span>Working playbook · Interactive</span><strong>Content-to-Client Playbook</strong><em>Four systems — Position, Content, Trust, Client — that turn attention into client conversations.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Fill four systems</span></li><li><b>2</b><span>Position to Client</span></li><li><b>3</b><span>Download your answers</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/content-to-client-playbook/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="content-to-conversation-scorecard">
-      <span>Lead magnet · PDF</span><strong>Content-to-Conversation Scorecard</strong><em>Find where content leaks attention before it becomes a conversation.</em>
+    </article><article class="dash-card themed reveal" data-resource="content-to-conversation-scorecard">
+      <span class="theme-icon theme-score" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span>Lead magnet · PDF</span><strong>Content-to-Conversation Scorecard</strong><em>Find where content leaks attention before it becomes a conversation.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Score your content</span></li><li><b>2</b><span>Find the leak</span></li><li><b>3</b><span>Track 30 days</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/content-to-conversation-scorecard/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="ai-habit-system">
-      <span>Digital product · Gumroad · Visual edition</span><strong>AI Habit System</strong><em>A digital product on Gumroad, visual edition.</em>
+    </article><article class="dash-card themed reveal" data-resource="ai-habit-system">
+      <span class="theme-icon theme-habit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg></span><span>Digital product · Gumroad · Visual edition</span><strong>AI Habit System</strong><em>A digital product on Gumroad, visual edition.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>One small AI habit</span></li><li><b>2</b><span>Visual daily system</span></li><li><b>3</b><span>Compound every day</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/ai-habit-system/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="growthy-social">
-      <span>Agency · Live</span><strong>Growthy Social</strong><em>The agency. Turn attention into clients.</em>
+    </article><article class="dash-card themed reveal" data-resource="growthy-social">
+      <span class="theme-icon theme-growth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L9 12l4 3 7-9"/><path d="M15 6h5v5"/></svg></span><span>Agency · Live</span><strong>Growthy Social</strong><em>The agency. Turn attention into clients.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>Position clearly</span></li><li><b>2</b><span>Content that trusts</span></li><li><b>3</b><span>Clients follow</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/growthy-social/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
-    </article><article class="dash-card reveal" data-resource="nobirstrategy-online">
-      <span>Main website · Live</span><strong>nobirstrategy.online</strong><em>The main website: services, work and contact. Start here to work together.</em>
+    </article><article class="dash-card themed reveal" data-resource="nobirstrategy-online">
+      <span class="theme-icon theme-home" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Main website · Live</span><strong>nobirstrategy.online</strong><em>The main website: services, work and contact. Start here to work together.</em>
+      <ol class="how-strip" aria-label="How it works"><li><b>1</b><span>See services + work</span></li><li><b>2</b><span>Check the proof</span></li><li><b>3</b><span>Start a conversation</span></li></ol>
       <div class="dash-card-actions"><a href="/resources/nobirstrategy-online/">Open page →</a>
       <button class="save-btn" type="button" aria-pressed="false">Save</button></div>
     </article></div>
   <div class="dash-account reveal">
     <h2 class="auth-title">Your account</h2>
-    <p>Signed in with Google. Your session lasts 7 days on this device and can be ended any time with Sign out. Saved items are stored in this browser for your email.</p>
-    <p><a href="/resources/">Browse the full resources index →</a> · <a href="/follow/">Follow the work →</a></p>
+    <p>Signed in with Google. Your session lasts 7 days on this device and can be ended any time with Sign out. Your profile details are visible to Nobir in his admin system, never sold, never public.</p>
+    <p><a href="/resources/">Browse the full resources index →</a> · <a href="/privacy/">Privacy Policy →</a></p>
   </div>
 </div></section>
 <section class="section cta-section"><div class="shell"><div class="cta-panel reveal">
@@ -152,7 +240,7 @@
   <div class="shell footer-fine"><span>© <span data-year>2026</span> Nobir Hossen</span><span>Content systems that turn attention into trust &amp; client conversations.</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/main.js?v=20261224f" defer></script>
-<script src="/assets/auth.js?v=20261224f" defer></script>
+<script src="/assets/main.js?v=20261224g" defer></script>
+<script src="/assets/auth.js?v=20261224g" defer></script>
 </body>
 </html>

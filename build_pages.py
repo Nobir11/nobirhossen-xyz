@@ -97,6 +97,35 @@ ASSETS = [
 ALL_RES = TOOLS + ASSETS
 BY_SLUG = {r[0]: r for r in ALL_RES}
 
+
+# slug -> (motif class, icon svg inner, [3 how-it-works steps])
+THEMES = {
+ "growthy-content-os": ("orbit", '<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.6"/><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(60 12 12)"/>', ["Position the brand", "Run 36 skills as one system", "Turn attention into conversations"]),
+ "short-form-clip-system": ("film", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/>', ["Mine hook-scored moments", "Cut for retention + captions", "Ship platform variants"]),
+ "scroll-stopping-design": ("poster", '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3.4"/><path d="M7 17h10"/>', ["Pick a proven pattern", "Design with triggers", "Score before it ships"]),
+ "ai-visibility-audit": ("radar", '<circle cx="12" cy="12" r="2"/><path d="M12 12L19 5"/><path d="M5.6 18.4a9 9 0 1 1 12.8 0"/>', ["Enter your brand/site", "AI checks what it can find", "See what it can cite"]),
+ "website-audit-cli": ("terminal", '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>', ["Run one command", "Checks SEO, OG, links", "Scored report out"]),
+ "content-system-cli": ("grid", '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>', ["Describe the business", "Get pillars + hooks", "30-day calendar ready"]),
+ "thread-splitter": ("split", '<path d="M4 6h16M4 12h10M4 18h13"/><path d="M18 10l2 2-2 2"/>', ["Paste long text", "Sentence-aware packing", "Threads/X-safe chunks"]),
+ "hook-scorer": ("gauge", '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.6"/>', ["Paste your hook", "Scored 0–100", "One concrete fix"]),
+ "content-calendar-generator": ("calendar", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.3"/><circle cx="12" cy="14.5" r="1.3"/><circle cx="15.5" cy="14.5" r="1.3"/>', ["Set pillars + cadence", "Pick a start date", "30 days, table + CSV"]),
+ "linkedin-text-formatter": ("type", '<path d="M5 5h14M12 5v14M9 19h6"/>', ["Write in Markdown", "Convert formatting", "Paste clean on LinkedIn"]),
+ "og-meta-checker": ("tag", '<path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="8" cy="9" r="1.8"/>', ["Fetch any URL", "OG + Twitter tags listed", "Pass/fail summary"]),
+ "content-to-client-playbook": ("book", '<path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M8 8h7M8 12h5"/>', ["Fill four systems", "Position to Client", "Download your answers"]),
+ "content-to-conversation-scorecard": ("score", '<path d="M5 20V10M12 20V4M19 20v-7"/>', ["Score your content", "Find the leak", "Track 30 days"]),
+ "ai-habit-system": ("habit", '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/>', ["One small AI habit", "Visual daily system", "Compound every day"]),
+ "growthy-social": ("growth", '<path d="M4 19L9 12l4 3 7-9"/><path d="M15 6h5v5"/>', ["Position clearly", "Content that trusts", "Clients follow"]),
+ "nobirstrategy-online": ("home", '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>', ["See services + work", "Check the proof", "Start a conversation"]),
+}
+def theme_icon(slug):
+    motif, inner, steps = THEMES.get(slug, ("orbit", '<circle cx="12" cy="12" r="8"/>', []))
+    return f'<span class="theme-icon theme-{motif}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{inner}</svg></span>'
+def how_strip(slug):
+    steps = THEMES.get(slug, ("", "", []))[2]
+    if not steps: return ""
+    items = "".join(f'<li><b>{i+1}</b><span>{esc(st)}</span></li>' for i, st in enumerate(steps))
+    return f'<ol class="how-strip" aria-label="How it works">{items}</ol>'
+
 NAV_ITEMS = [("About","/about/"),("What I do","/what-i-do/"),("Resources","/resources/"),("Process","/process/"),("Proof","/proof/"),("Follow","/follow/")]
 
 def esc(s): return html.escape(s, quote=True)
@@ -139,7 +168,7 @@ HEAD_TAIL = '''<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://ww
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=20261224f">'''
+<link rel="stylesheet" href="/assets/styles.css?v=20261224g">'''
 
 def page(path, title, desc, body, active="", schema=""):
     url = SITE + path
@@ -173,7 +202,7 @@ def page(path, title, desc, body, active="", schema=""):
 {body}
 </main>
 {FOOTER}
-<script src="/assets/main.js?v=20261224f" defer></script>
+<script src="/assets/main.js?v=20261224g" defer></script>
 </body>
 </html>
 '''
@@ -191,7 +220,7 @@ def cta_panel():
 def related(slug, n=3):
     idx = [r[0] for r in ALL_RES].index(slug)
     picks = [ALL_RES[(idx + k) % len(ALL_RES)] for k in (1, 2, 3)][:n]
-    cards = "".join(f'''<a class="related-card reveal" href="/resources/{r[0]}/"><span>{esc(r[2])}</span><strong>{esc(r[1])}</strong><em>{esc(r[3])}</em><b>Open page →</b></a>''' for r in picks)
+    cards = "".join(f'''<a class="related-card themed reveal" href="/resources/{r[0]}/">{theme_icon(r[0])}<span>{esc(r[2])}</span><strong>{esc(r[1])}</strong><em>{esc(r[3])}</em>{how_strip(r[0])}<b>Open page →</b></a>''' for r in picks)
     return f'''<section class="section related"><div class="shell">
     <div class="section-label reveal"><span>Keep exploring</span><span>Related resources</span></div>
     <div class="related-grid">{cards}</div></div></section>'''
@@ -208,7 +237,7 @@ def detail_page(r):
   <div class="hero-art" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="hero-ring"></span><span class="hero-lines"></span></div>
   <div class="shell hero-shell">
     <nav class="crumbs reveal-hero" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">{esc(name)}</span></nav>
-    <p class="eyebrow reveal-hero">{esc(cat)}</p>
+    <p class="eyebrow reveal-hero">{theme_icon(slug)} {esc(cat)}</p>
     <h1 class="page-title"><span class="line-mask"><span>{esc(name)}<span class="dot">.</span></span></span></h1>
     <p class="hero-intro reveal-hero">{esc(promise)}</p>
     <div class="hero-actions page-actions reveal-hero">
@@ -225,6 +254,7 @@ def detail_page(r):
     <div>
       <div class="section-label reveal"><span>What it does</span><span>{esc(cat)}</span></div>
       <p class="lead reveal">{esc(desc)}</p>
+      <div class="how-box reveal"><h2 class="mini-title">How it works</h2>{how_strip(slug)}</div>
       {cmd_block}
       <div class="who-box reveal"><h2 class="mini-title">Who it is for</h2><p>{esc(who)}</p></div>
       <div class="who-box reveal"><h2 class="mini-title">How it fits the system</h2><p>Position → Content → Trust → Client. This resource works at the <strong>{esc(stage)}</strong> stage: the part of the system where attention becomes trust, and trust becomes a conversation. See the full <a href="/process/">process</a> or browse <a href="/resources/">every resource</a>.</p></div>
@@ -387,8 +417,8 @@ def resources_index():
     def card(r, kind):
         slug, name, cat, promise = r[0], r[1], r[2], r[3]
         search = esc((name + " " + cat + " " + promise).lower())
-        return f'''<a class="index-card reveal" href="/resources/{slug}/" data-kind="{kind}" data-search="{search}">
-          <span class="index-cat">{esc(cat)}</span><strong>{esc(name)}</strong><em>{esc(promise)}</em><b>Open page →</b></a>'''
+        return f'''<a class="index-card themed reveal" href="/resources/{slug}/" data-kind="{kind}" data-search="{search}">
+          {theme_icon(slug)}<span class="index-cat">{esc(cat)}</span><strong>{esc(name)}</strong><em>{esc(promise)}</em>{how_strip(slug)}<b>Open page →</b></a>'''
     cards = "".join(card(r, "tool") for r in TOOLS) + "".join(card(r, "asset") for r in ASSETS)
     body = page_hero("Resources", "04 / Resources", 'Building the toolkit<span class="dot">.</span>',
         "Every tool, asset and product in one place. Search it, filter it, open any page. Small, focused, no fluff.",
@@ -439,12 +469,13 @@ def legal_pages():
       <li>Sign you in and show your member dashboard</li>
       <li>Recognise the site administrator account, which is matched against a private allowlist</li>
       <li>Reply to you if you contact Nobir directly</li>
+      <li>Show your member profile to Nobir in his private admin system</li>
     </ul>
-    <p>There is currently <strong>no member database</strong> on the server. Your profile is carried inside your own signed session cookie (see below), not stored in a database this site controls.</p>""")}
+    <p>When you sign in, a member profile is stored in a private database (Supabase) controlled by Nobir: your name, email, photo, sign-in dates, any profile details you choose to add (such as phone, profession and about), and any resource access granted to you. It is <strong>never public</strong> and never sold. Only Nobir's admin account can see member details.</p>""")}
   {legal_section("04", "The session cookie", """
     <p>After Google sign-in, the site sets one cookie, <strong>nh_session</strong>, so you stay signed in. It is a signed token containing your name, email, photo URL and member/admin role. It is <strong>HttpOnly</strong> (page scripts cannot read it), sent only over HTTPS, and it <strong>expires after 7 days</strong>. Signing out clears it immediately. This cookie exists only to keep you logged in; it is not used for advertising or cross-site tracking.</p>""")}
-  {legal_section("05", "Bookmarks stay in your browser", """
-    <p>Resources you save on your dashboard are stored in your own browser's local storage, tied to your email address on that device. They are not sent to or stored on the server. Clearing your browser data removes them.</p>""")}
+  {legal_section("05", "Your profile and bookmarks", """
+    <p>Profile details you add on your dashboard (contact number, profession, about, photo and optional fields) are stored in the member database so Nobir can know who his members are and grant the right access. Contact number, profession and about are mandatory to complete your profile; everything else is optional. Resources you save (bookmarks) stay in your own browser's local storage on that device.</p>""")}
   {legal_section("06", "What this site does not do", """
     <ul>
       <li>Your data is <strong>never sold</strong> or rented to anyone.</li>
@@ -455,12 +486,12 @@ def legal_pages():
   {legal_section("07", "Hosting and technical logs", """
     <p>The site is hosted on Vercel. Like almost every host, Vercel's infrastructure may process standard technical data such as IP address, browser type and request logs to serve pages and keep the service secure. Google processes your sign-in under Google's own privacy policy. Pages also load fonts from Google Fonts, and links to GitHub, Gumroad and social profiles lead to services with their own policies.</p>""")}
   {legal_section("08", "Your choices and data deletion", f"""
-    <p>You can sign out at any time, clear the session cookie and bookmarks in your browser, and revoke this site's access from your Google Account's third-party access settings. To request deletion of any information connected with your sign-in, or to ask what is held about you, email {mail} from the address you signed in with. Because there is no member database, in most cases signing out and revoking Google access removes everything.</p>""")}
+    <p>You can sign out at any time, clear the session cookie and bookmarks in your browser, and revoke this site's access from your Google Account's third-party access settings. To request deletion of any information connected with your sign-in, or to ask what is held about you, email {mail} from the address you signed in with. On request, Nobir will delete your member profile and access grants from the database.</p>""")}
   {legal_section("09", "Children", """
     <p>This site and its member login are intended for adults and working professionals. It is not directed at children.</p>""")}
   {legal_section("10", "Changes to this policy", f"""
     <p>If how data is handled changes, for example if a member database or analytics is added later, this page will be updated and the date above will change. Questions about this policy: {mail}.</p>""")}
-  <div class="legal-note"><p>Short version: Google shares your name, email and photo so you can sign in. A 7-day cookie keeps you logged in. Bookmarks live in your browser. Nothing is sold, and there are no ads or tracking scripts.</p></div>
+  <div class="legal-note"><p>Short version: Google shares your name, email and photo so you can sign in. Your member profile is stored privately for Nobir's admin system, never public, never sold. A 7-day cookie keeps you logged in. No ads, no tracking scripts.</p></div>
   </div>
 </div></div></section>''' + cta_panel()
     write("/privacy/index.html", page("/privacy/", "Privacy Policy — Nobir Hossen",
@@ -519,12 +550,43 @@ def not_found():
 </div></section>'''
     write("/404.html", page("/404.html", "Page Not Found — Nobir Hossen", "This page does not exist. Go to the homepage or browse all resources.", body, ""))
 
+
+def theme_homepage(s):
+    # Add themed icon + how strip to homepage resource/flagship/asset cards once.
+    if 'theme-icon' in s:
+        return s
+    slugs = ["short-form-clip-system","scroll-stopping-design","ai-visibility-audit","website-audit-cli",
+             "content-system-cli","thread-splitter","hook-scorer","content-calendar-generator",
+             "linkedin-text-formatter","og-meta-checker"]
+    arts = list(re.finditer(r'<article class="resource reveal">', s))
+    if len(arts) == 10:
+        out, last = [], 0
+        for m, slug in zip(arts, slugs):
+            out.append(s[last:m.start()])
+            out.append(f'<article class="resource themed reveal">{theme_icon(slug)}')
+            last = m.end()
+        out.append(s[last:])
+        s = "".join(out)
+        # how strip before each page-link inside resource cards
+        for slug in slugs:
+            s = s.replace(f'<a class="page-link" href="/resources/{slug}/">',
+                          how_strip(slug) + f'<a class="page-link" href="/resources/{slug}/">', 1)
+    s = s.replace('<article class="flagship reveal">',
+                  f'<article class="flagship themed reveal">{theme_icon("growthy-content-os")}', 1)
+    s = s.replace('<a class="text-link" href="/resources/growthy-content-os/">',
+                  how_strip("growthy-content-os") + '<a class="text-link" href="/resources/growthy-content-os/">', 1)
+    for slug in ["nobirstrategy-online","growthy-social","content-to-client-playbook","ai-habit-system"]:
+        s = re.sub(r'(<a class="asset [^"]*reveal" href="/resources/' + slug + r'/">)',
+                   r'\1' + theme_icon(slug).replace('\\','\\\\'), s, count=1)
+    return s
+
 def patch_homepage():
     p = os.path.join(ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
     if 'id="primary-nav"' in s:
         s = re.sub(r'<footer>.*?</footer>', FOOTER.replace("\\", "\\\\"), s, count=1, flags=re.S)
-        s = re.sub(r'\?v=20261224[a-z]', '?v=20261224f', s)
+        s = re.sub(r'\?v=20261224[a-z]', '?v=20261224g', s)
+        s = theme_homepage(s)
         open(p, "w", encoding="utf-8").write(s)
         print("homepage footer refreshed")
         return
