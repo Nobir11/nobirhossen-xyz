@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Nobir Hossen</title>
+<meta name="description" content="Admin system for nobirhossen.xyz. Allowlisted accounts only.">
+<link rel="canonical" href="https://nobirhossen.xyz/admin/">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nobir Hossen">
+<meta property="og:title" content="Admin — Nobir Hossen">
+<meta property="og:description" content="Admin system for nobirhossen.xyz. Allowlisted accounts only.">
+<meta property="og:url" content="https://nobirhossen.xyz/admin/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Admin — Nobir Hossen">
+<meta name="twitter:description" content="Admin system for nobirhossen.xyz. Allowlisted accounts only.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF6A00'/%3E%3Ccircle cx='47' cy='17' r='7' fill='%23111111'/%3E%3Ctext x='29' y='46' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css?v=20261224c">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Nobir Hossen home"><span class="brand-mark">N</span><span>Nobir Hossen<small>Growthy Social</small></span></a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="primary-nav" aria-label="Primary"><a href="/about/">About</a><a href="/what-i-do/">What I do</a><span class="nav-drop"><a href="/resources/">Resources</a><button class="drop-btn" aria-expanded="false" aria-haspopup="true" aria-label="Resources menu">▾</button><span class="drop-menu" role="menu">
+            <a href="/resources/" role="menuitem">All resources</a>
+            <a href="/resources/growthy-content-os/" role="menuitem">Growthy Content OS</a>
+            <a href="/resources/short-form-clip-system/" role="menuitem">Short-Form Clip System</a>
+            <a href="/resources/scroll-stopping-design/" role="menuitem">Scroll-Stopping Design</a>
+            <a href="/resources/ai-visibility-audit/" role="menuitem">AI Visibility Audit</a>
+            <a href="/resources/content-to-client-playbook/" role="menuitem">Content-to-Client Playbook</a>
+            </span></span><a href="/process/">Process</a><a href="/proof/">Proof</a><a href="/follow/">Follow</a>
+    <a class="nav-login" href="/login/" data-auth-nav>Login</a>
+    <a class="nav-cta" href="https://nobirstrategy.online" target="_blank" rel="noopener noreferrer">Work with me <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+<section class="page-hero auth-hero"><div class="shell">
+  <p class="eyebrow reveal-hero">Admin system</p>
+  <h1 class="page-title reveal-hero">Site <span class="grad-text">control</span><span class="dot">.</span></h1>
+  <p class="page-sub reveal-hero">Separate from the member dashboard. Only allowlisted admin accounts can open this system.</p>
+  <div id="admin-root">
+    <p id="admin-loading" class="auth-note" aria-live="polite">Checking admin access…</p>
+    <div id="admin-denied" class="auth-card reveal" hidden>
+      <span class="auth-badge">Admin only</span>
+      <h2 class="auth-title">Access denied</h2>
+      <p class="auth-copy">This system is only for the site admin. If you are a member, your dashboard has everything built for you.</p>
+      <a class="button button-dark" href="/dashboard/">Go to member dashboard →</a>
+    </div>
+    <div id="admin-main" hidden>
+      <p class="dash-meta">Signed in as <strong id="admin-email"></strong> · <span class="role-pill">Admin</span></p>
+      <div class="admin-grid">
+        <div class="admin-panel reveal">
+          <h2 class="auth-title">System status</h2>
+          <dl class="sys-list">
+            <div><dt>Google login configured</dt><dd id="sys-auth">…</dd></div>
+            <div><dt>GOOGLE_CLIENT_ID set</dt><dd id="sys-client">…</dd></div>
+            <div><dt>SESSION_SECRET set</dt><dd id="sys-secret">…</dd></div>
+            <div><dt>Admin allowlist set</dt><dd id="sys-allowlist">…</dd></div>
+            <div><dt>Tools published</dt><dd id="sys-tools">…</dd></div>
+            <div><dt>Member database</dt><dd id="sys-db">…</dd></div>
+            <div><dt>Site status API</dt><dd id="sys-status">…</dd></div>
+          </dl>
+          <p class="auth-note">Member list and counts need a database (phase 2). Nothing here is estimated or invented.</p>
+          <button id="admin-logout" class="button button-dark" type="button">Sign out</button>
+        </div>
+        <div class="admin-panel reveal">
+          <h2 class="auth-title">Quick links</h2>
+          <ul class="admin-links">
+            <li><a href="https://github.com/Nobir11/nobirhossen-xyz" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a></li>
+            <li><a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Vercel dashboard ↗</a></li>
+            <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud credentials ↗</a></li>
+            <li><a href="/api/status" target="_blank" rel="noopener noreferrer">Site status API ↗</a></li>
+            <li><a href="/resources/">Resources index →</a></li>
+            <li><a href="/dashboard/">Member dashboard →</a></li>
+          </ul>
+          <h2 class="auth-title">Pages</h2>
+          <p class="auth-copy">25 public pages: home, about, what I do, principles, resources + 16 resource pages, process, proof, follow. Member areas: /login/, /dashboard/, /admin/.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer>
+  <div class="shell footer-grid">
+    <div><a class="brand footer-brand" href="/"><span class="brand-mark">N</span><span>Nobir Hossen<small>Growthy Social</small></span></a><p>Social Media Marketing Strategist<br>Founder, Growthy Social<br>Dhaka, Bangladesh</p></div>
+    <nav aria-label="Footer pages"><a href="/about/">About</a><a href="/what-i-do/">What I do</a><a href="/principles/">Principles</a><a href="/resources/">Resources</a><a href="/process/">Process</a><a href="/proof/">Proof</a><a href="/follow/">Follow</a><a href="/login/">Member login</a><a href="/dashboard/">Dashboard</a></nav>
+    <div class="footer-links"><a href="mailto:nobir.contact@gmail.com">nobir.contact@gmail.com</a><a href="https://nobirstrategy.online" target="_blank" rel="noopener noreferrer">nobirstrategy.online</a><a href="https://growthysocial.com" target="_blank" rel="noopener noreferrer">growthysocial.com</a><a href="https://github.com/Nobir11" target="_blank" rel="noopener noreferrer">github.com/Nobir11</a></div>
+  </div>
+  <div class="shell footer-fine"><span>© <span data-year>2026</span> Nobir Hossen</span><span>Content systems that turn attention into trust &amp; client conversations.</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/main.js?v=20261224c" defer></script>
+<script src="/assets/auth.js?v=20261224c" defer></script>
+</body>
+</html>

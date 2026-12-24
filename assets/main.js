@@ -266,3 +266,34 @@
     });
   }
 })();
+
+/* Nav auth state: Login -> avatar/name + Dashboard (+ Admin for admin role) */
+(function () {
+  var link = document.querySelector("[data-auth-nav]");
+  if (!link) return;
+  fetch("/api/auth/me", { credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data.user) return;
+      var u = data.user;
+      var first = (u.name || u.email || "Member").split(" ")[0];
+      link.className = "nav-member";
+      link.href = "/dashboard/";
+      link.innerHTML = "";
+      if (u.picture) {
+        var img = document.createElement("img");
+        img.src = u.picture; img.alt = ""; img.width = 30; img.height = 30;
+        link.appendChild(img);
+      }
+      var span = document.createElement("span");
+      span.textContent = first;
+      link.appendChild(span);
+      if (u.role === "admin") {
+        var admin = document.createElement("a");
+        admin.href = "/admin/";
+        admin.textContent = "Admin";
+        link.parentNode.insertBefore(admin, link.nextSibling);
+      }
+    })
+    .catch(function () {});
+})();
