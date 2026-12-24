@@ -2,7 +2,7 @@
 // completion: phone, profession, about. Picture: compressed data URL <=300KB
 // (documented choice; Supabase Storage bucket can replace this later).
 const { sessionFromRequest, json } = require("./_lib/auth");
-const { dbConfigured, sb, enc, normEmail, getProfileByEmail, rateLimited, readBody } = require("./_lib/db");
+const { dbConfigured, sb, enc, normEmail, getProfileByEmail, ensureProfile, rateLimited, readBody } = require("./_lib/db");
 
 const FIELDS = ["name", "phone", "profession", "about", "company", "website", "city", "country", "skills", "interests", "goals"];
 const LIMITS = { name: 120, phone: 40, profession: 120, about: 2000, company: 160, website: 300, city: 120, country: 120, skills: 500, interests: 500, goals: 1000 };
@@ -39,8 +39,9 @@ module.exports = async (req, res) => {
       return json(res, 200, { profile: p, dbConfigured: false, completion: completion(p) });
     }
     try {
-      const p = await getProfileByEmail(s.email);
-      if (p && p.status === "removed") return json(res, 403, { error: "account_removed" });
+      const result = await ensureProfile(s);
+      if (result.removed) return json(res, 403, { error: "account_removed" });
+      const p = result.profile;
       const out = publicProfile(p, s);
       return json(res, 200, { profile: out, dbConfigured: true, completion: completion(out) });
     } catch { return json(res, 502, { error: "database_unreachable" }); }

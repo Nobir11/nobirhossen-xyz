@@ -1,7 +1,7 @@
 // GET /api/auth/me — current member + server-derived role, or 401.
 // Role is always re-derived from ADMIN_EMAILS; removed members get 403.
 const { sessionFromRequest, json } = require("../_lib/auth");
-const { dbConfigured, getProfileByEmail } = require("../_lib/db");
+const { dbConfigured, ensureProfile } = require("../_lib/db");
 
 module.exports = async (req, res) => {
   if (req.method !== "GET" && req.method !== "HEAD") {
@@ -13,10 +13,10 @@ module.exports = async (req, res) => {
   let profile = null;
   if (dbConfigured()) {
     try {
-      profile = await getProfileByEmail(s.email);
-      if (profile && profile.status === "removed") {
-        return json(res, 403, { error: "account_removed" });
-      }
+      // Backfill row for pre-DB sessions so members appear in admin.
+      const result = await ensureProfile(s);
+      if (result.removed) return json(res, 403, { error: "account_removed" });
+      profile = result.profile;
     } catch { profile = null; }
   }
   return json(res, 200, {

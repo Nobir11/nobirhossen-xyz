@@ -10,8 +10,8 @@ def auth_page(path, title, desc, body):
     html = page(path, title, desc, body, "")
     html = html.replace('<meta name="robots" content="index,follow">',
                         '<meta name="robots" content="noindex,nofollow">')
-    html = html.replace("styles.css?v=20261224g", f"styles.css?v={VER}")
-    html = html.replace("main.js?v=20261224g", f"main.js?v={VER}")
+    html = html.replace("styles.css?v=20261224h", f"styles.css?v={VER}")
+    html = html.replace("main.js?v=20261224h", f"main.js?v={VER}")
     html = html.replace("</body>", f'<script src="/assets/auth.js?v={VER}" defer></script>\n</body>')
     return html
 

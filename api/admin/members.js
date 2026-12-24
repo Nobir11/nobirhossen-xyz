@@ -1,7 +1,7 @@
 // GET /api/admin/members?q=  — list/search members (admin only)
 // POST /api/admin/members {email,name} — add member (admin only)
 const { sessionFromRequest, json, roleFor } = require("../_lib/auth");
-const { dbConfigured, sb, enc, normEmail, getProfileByEmail, audit, rateLimited, readBody } = require("../_lib/db");
+const { dbConfigured, sb, enc, normEmail, getProfileByEmail, ensureProfile, audit, rateLimited, readBody } = require("../_lib/db");
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -13,6 +13,8 @@ module.exports = async (req, res) => {
 
   if (req.method === "GET" || req.method === "HEAD") {
     try {
+      // Admin's own pre-DB session must appear in the list too.
+      await ensureProfile(s).catch(() => null);
       const q = String((req.query && req.query.q) || "").trim().toLowerCase().slice(0, 120);
       const [profiles, grants, invites] = await Promise.all([
         sb("profiles?select=*&order=created_at.desc&limit=1000"),

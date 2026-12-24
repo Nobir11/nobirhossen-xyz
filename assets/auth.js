@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   function $(s, r) { return (r || document).querySelector(s); }
-  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function api(path, opts) {
     opts = opts || {};
     opts.credentials = "same-origin";
@@ -320,7 +320,8 @@
   if (admin) {
     var state = { members: [], selected: null, resources: [] };
     function statCard(value, label) {
-      return '<div class="admin-stat"><strong>' + esc(value) + "</strong><span>" + esc(label) + "</span></div>";
+      var num = typeof value === "number" && isFinite(value) ? String(value) : esc(value);
+      return '<div class="admin-stat"><strong>' + num + "</strong><span>" + esc(label) + "</span></div>";
     }
     function memberAvatar(m, cls) {
       if (m.picture_url) {

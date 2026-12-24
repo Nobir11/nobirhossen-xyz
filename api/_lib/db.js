@@ -85,6 +85,43 @@ async function upsertOnLogin(user) {
   return { profile: Array.isArray(rows) && rows.length ? rows[0] : row };
 }
 
+// Backfill for sessions issued before the DB existed (or any missing row):
+// create the profile from the verified session if absent, so existing
+// signed-in members appear in admin without re-login. Existing rows are
+// returned untouched except role/name/picture gaps; removed stays removed.
+async function ensureProfile(session) {
+  const email = normEmail(session.email);
+  const existing = await getProfileByEmail(email);
+  if (existing) {
+    if (existing.status === "removed") return { removed: true, profile: existing };
+    const patch = {};
+    if (existing.role !== roleFor(email)) patch.role = roleFor(email);
+    if (!existing.name && session.name) patch.name = session.name;
+    if (!existing.picture_url && session.picture) patch.picture_url = session.picture;
+    if (!existing.last_login_at) patch.last_login_at = new Date().toISOString();
+    if (!Object.keys(patch).length) return { profile: existing };
+    patch.updated_at = new Date().toISOString();
+    const rows = await sb("profiles?email=eq." + enc(email), { method: "PATCH", body: patch });
+    return { profile: Array.isArray(rows) && rows.length ? rows[0] : { ...existing, ...patch } };
+  }
+  const now = new Date().toISOString();
+  const row = {
+    id: session.sub, email, name: session.name || "", picture_url: session.picture || "",
+    role: roleFor(email), status: "active", last_login_at: now, updated_at: now,
+  };
+  try {
+    const rows = await sb("profiles", { method: "POST", body: row });
+    return { profile: Array.isArray(rows) && rows.length ? rows[0] : row, created: true };
+  } catch (e) {
+    // Concurrent insert (parallel /me + /profile): re-read the winner's row.
+    if (e && e.status === 409) {
+      const again = await getProfileByEmail(email);
+      if (again) return again.status === "removed" ? { removed: true, profile: again } : { profile: again };
+    }
+    throw e;
+  }
+}
+
 async function audit(actor, action, target, detail) {
   try {
     await sb("admin_audit", {
@@ -129,6 +166,6 @@ const RESOURCE_SLUGS = new Set(RESOURCES.map((r) => r[0]));
 const resourceName = (slug) => (RESOURCES.find((r) => r[0] === slug) || [])[1] || slug;
 
 module.exports = {
-  dbConfigured, dbMode, sb, enc, normEmail, getProfileByEmail, upsertOnLogin, audit,
+  dbConfigured, dbMode, sb, enc, normEmail, getProfileByEmail, upsertOnLogin, ensureProfile, audit,
   rateLimited, clientIp, readBody, RESOURCES, RESOURCE_SLUGS, resourceName,
 };
