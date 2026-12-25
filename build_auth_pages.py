@@ -4,14 +4,14 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_pages import page, write, marquee, cta_panel, ALL_RES, esc, theme_icon, how_strip
 
-VER = "20261224g"
+VER = "20261225a"
 
 def auth_page(path, title, desc, body):
     html = page(path, title, desc, body, "")
     html = html.replace('<meta name="robots" content="index,follow">',
                         '<meta name="robots" content="noindex,nofollow">')
-    html = html.replace("styles.css?v=20261224h", f"styles.css?v={VER}")
-    html = html.replace("main.js?v=20261224h", f"main.js?v={VER}")
+    html = html.replace("styles.css?v=20261225a", f"styles.css?v={VER}")
+    html = html.replace("main.js?v=20261225a", f"main.js?v={VER}")
     html = html.replace("</body>", f'<script src="/assets/auth.js?v={VER}" defer></script>\n</body>')
     return html
 

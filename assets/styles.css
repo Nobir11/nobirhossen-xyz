@@ -675,3 +675,84 @@ span.dash-avatar{font-size:26px}
 .invite-row{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .invite-row small{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.theme-icon,.member-row,.progress-track span{transition:none}}
+
+/* ============================================================
+   v20261225a — Mobile menu root-cause fix + hero showcase
+   Root cause 1: .nav.scrolled backdrop-filter makes the header
+   the containing block for the fixed mobile panel, trapping it
+   in the header box at the very top / out of frame.
+   Root cause 2: the <=1100px rule hid every nav link and the
+   <=900px panel never restored display, so the menu was empty.
+   ============================================================ */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.nav-social{display:none}
+.soc-row{display:flex;flex-wrap:wrap;gap:10px}
+.soc-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 15px 10px 11px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--white);color:var(--ink);transition:transform .35s var(--ease-spring),background .3s,color .3s,border-color .3s,box-shadow .35s}
+.soc-btn svg{width:19px;height:19px;flex:none}
+.soc-btn:hover{background:var(--ink);color:var(--white);border-color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -16px rgba(17,17,17,.5)}
+.soc-btn:active{transform:scale(.96)}
+
+/* Hero showcase: skills + social, one clean premium panel */
+.hero-showcase{position:relative;z-index:2;display:grid;grid-template-columns:1.55fr 1fr;gap:0;margin:6px 0 48px;background:rgba(255,255,255,.82);border:1px solid rgba(255,106,0,.28);border-radius:30px;box-shadow:0 36px 70px -42px rgba(17,17,17,.4);overflow:hidden;backdrop-filter:blur(14px)}
+.hero-showcase:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--orange-2),var(--orange),var(--orange-deep))}
+.showcase-skills{padding:28px 30px 30px}
+.showcase-social{padding:28px 30px 30px;background:linear-gradient(160deg,var(--charcoal),var(--ink) 70%);color:var(--white)}
+.showcase-label{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:800;color:var(--orange-deep);margin:0 0 18px}
+.showcase-social .showcase-label{color:var(--peach-2)}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,106,0,.55);animation:livePulse 2.2s ease-out infinite}
+@keyframes livePulse{70%{box-shadow:0 0 0 9px rgba(255,106,0,0)}100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}}
+.skill-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skill-chip{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--white),var(--cream));transition:transform .4s var(--ease-spring),border-color .3s,box-shadow .4s}
+.skill-chip:hover{transform:translateY(-4px);border-color:rgba(255,106,0,.55);box-shadow:0 20px 36px -24px rgba(255,106,0,.65)}
+.skill-ico{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(140deg,var(--orange-2),var(--orange) 58%,var(--orange-deep));color:var(--white);box-shadow:5px 5px 0 rgba(17,17,17,.9)}
+.skill-ico svg{width:23px;height:23px}
+.skill-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.skill-txt strong{font-family:"Space Grotesk",sans-serif;font-size:15.5px;letter-spacing:-.02em}
+.skill-txt small{color:var(--muted);font-size:12.5px}
+.showcase-social .soc-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);color:var(--white)}
+.showcase-social .soc-btn:hover{background:var(--orange);border-color:var(--orange);box-shadow:var(--shadow-orange)}
+.showcase-note{color:rgba(255,255,255,.72);font-size:14px;margin:18px 0 0}
+
+/* Tablet + phone: one menu system, always in frame */
+@media(max-width:1100px){
+  .nav,.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav.scrolled{background:rgba(255,255,255,.94)}
+  .menu-btn{display:flex;position:relative}
+  .brand{position:relative;z-index:86}
+  .nav nav{position:fixed;top:0;left:0;right:0;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,var(--white),var(--cream) 78%,var(--tint));flex-direction:column;align-items:stretch;justify-content:flex-start;padding:104px 26px calc(34px + env(safe-area-inset-bottom));gap:2px;transform:translateY(-103%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s;z-index:84}
+  .nav nav.open{transform:none;visibility:visible;transition:transform .55s var(--ease)}
+  .nav nav>a,.nav-drop>a{display:flex;align-items:center;justify-content:space-between;font-family:"Space Grotesk",sans-serif;font-size:clamp(29px,7.6vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1.15;padding:11px 2px;border-bottom:1px solid var(--line)}
+  .nav nav>a:after{display:none}
+  .nav nav>a.active{color:var(--orange-deep)}
+  .nav-drop{display:block;border-bottom:1px solid var(--line)}
+  .nav-drop>a{border-bottom:0;display:inline-flex}
+  .drop-btn{font-size:22px;padding:10px 12px;vertical-align:middle}
+  .drop-menu{position:static;transform:none;opacity:1;pointer-events:auto;box-shadow:none;border:0;background:transparent;padding:2px 0 14px 16px;min-width:0;width:100%;display:none}
+  .nav-drop.open .drop-menu{display:block}
+  .drop-menu a{display:block;font-size:17px;font-weight:600;padding:9px 0;color:var(--charcoal)}
+  .nav-login{margin-top:22px;justify-content:center!important;font-family:Inter,sans-serif!important;font-size:16px!important;border:1.5px solid var(--ink)!important;border-radius:999px;padding:15px!important}
+  .nav-cta{margin-top:12px;justify-content:center!important;font-family:Inter,sans-serif!important;font-size:16px!important;padding:16px!important}
+  .nav-member{margin-top:22px;justify-content:center}
+  .nav-social{display:block;margin-top:28px}
+  .nav-social-label{display:block;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:800;color:var(--orange-deep);margin-bottom:13px}
+  .soc-row-menu .soc-btn{padding:10px 14px 10px 11px}
+  body.menu-open{overflow:hidden}
+}
+@media(max-width:860px){
+  .hero-showcase{grid-template-columns:1fr}
+  .showcase-skills{padding:24px 20px 22px}
+  .showcase-social{padding:24px 20px 26px}
+}
+@media(max-width:560px){
+  .skill-grid{grid-template-columns:1fr}
+  .skill-chip{padding:12px 14px}
+  .hero-portrait{max-width:100%}
+  .hero-portrait b{display:none}
+  .soc-btn{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .live-dot{animation:none}
+  .nav nav{transition:none}
+  .skill-chip,.soc-btn{transition:none}
+}
