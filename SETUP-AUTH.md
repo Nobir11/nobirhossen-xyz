@@ -48,3 +48,15 @@ No Storage bucket needed; can migrate to Supabase Storage later.
   The gateway secret lives only in Vercel env + the RLS policy definition;
   rotate by changing both together. Service-role key is never copied out
   of Supabase.
+
+## Auth cycle (2026-12-26)
+- Login never dead-ends: any Google verify failure shows the reason and
+  brings the Sign in button back. `?next=/dashboard/|/admin/` return path is
+  allowlisted and survives the Google redirect via sessionStorage.
+- Sign-out clears host-only + Domain-scoped copies of both the session cookie
+  and the `nh_signed_in` nav hint (Max-Age=0 + past Expires), then lands on
+  /login/?signed_out=1 with a confirmation notice. Auth pages are no-store
+  and reload on bfcache restore, so Back cannot resurrect a signed-in page.
+- Sessions slide: /api/auth/me re-issues a fresh 7-day session on each visit.
+- Google nonce is verified server-side; JWKS refetches once on unknown kid
+  (key rotation). Cross-origin POSTs to login/logout are rejected.
