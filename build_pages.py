@@ -279,14 +279,14 @@ def write(path, content):
     print("wrote", path)
 
 PROOF_CARDS = '''
-        <article class="proof-card reveal"><strong><span data-count="2.2" data-decimals="1" data-suffix="M">0</span></strong><p>Threads views, with 96 followers. Small audience, outsized reach.</p><small>Source: Threads profile, as reported by Nobir, Dec 2026.</small></article>
-        <article class="proof-card reveal"><strong><span data-count="1201" data-format="comma">0</span></strong><p>LinkedIn impressions from one post, with 21 comments, 4 DMs and 1 client in 7 hours. No paid promotion.</p><small>Source: LinkedIn post analytics, as recorded by Nobir.</small></article>
-        <article class="proof-card reveal"><strong><span data-count="127">0</span></strong><p>Product orders at 14.3% conversion. Content that sells, not just content that scrolls.</p><small>Source: product sales dashboard, as reported by Nobir, Dec 2026.</small></article>
-        <article class="proof-card reveal"><strong><span data-count="1529896" data-format="comma">0</span></strong><p>Threads views in 30 days.</p><small>Source: Threads insights, verified 2026-12-04.</small></article>
-        <article class="proof-card reveal"><strong><span data-count="1166123" data-format="comma">0</span></strong><p>Facebook views in 28 days.</p><small>Source: Facebook insights, verified 2026-11-27.</small></article>'''
+        <article class="proof-card reveal"><strong><span data-count="2.6" data-decimals="1" data-suffix="M">2.6M</span></strong><p>Threads views from 1 Nov to 25 Dec 2026 (2,593,815), 99.69% from non-followers, 68% from the USA. About 490 followers. Small audience, outsized reach.</p><small>Source: Threads analytics, 1 Nov–25 Dec 2026.</small></article>
+        <article class="proof-card reveal"><strong><span data-count="1201" data-format="comma">1,201</span></strong><p>LinkedIn impressions from one post, with 21 comments, 4 DMs and 1 client in 7 hours. No paid promotion.</p><small>Source: LinkedIn post analytics, as recorded by Nobir.</small></article>
+        <article class="proof-card reveal"><strong><span data-count="127">127</span></strong><p>Product orders at 14.3% conversion. Content that sells, not just content that scrolls.</p><small>Source: product sales dashboard, as reported by Nobir, Dec 2026.</small></article>
+        <article class="proof-card reveal"><strong><span data-count="99.69" data-decimals="2" data-suffix="%">99.69%</span></strong><p>of Threads views came from non-followers, 1 Nov to 25 Dec 2026. Discovery, not just followers.</p><small>Source: Threads analytics, 1 Nov–25 Dec 2026.</small></article>
+        <article class="proof-card reveal"><strong><span data-count="1166123" data-format="comma">1,166,123</span></strong><p>Facebook views in 28 days.</p><small>Source: Facebook insights, verified 2026-11-27.</small></article>'''
 
 SOCIALS = '''
-      <a class="social reveal" href="https://www.threads.net/@nobir.smm" target="_blank" rel="noopener noreferrer"><span class="social-name">Threads</span><span class="social-handle">@nobir.smm</span><span class="social-desc">Daily hooks and conversation · 2.2M views, 96 followers as of Dec 2026</span><span aria-hidden="true">↗</span></a>
+      <a class="social reveal" href="https://www.threads.net/@nobir.smm" target="_blank" rel="noopener noreferrer"><span class="social-name">Threads</span><span class="social-handle">@nobir.smm</span><span class="social-desc">Daily hooks and conversation · 2.6M views, about 490 followers (1 Nov–25 Dec 2026)</span><span aria-hidden="true">↗</span></a>
       <a class="social reveal" href="https://www.linkedin.com/in/nobir-hossen" target="_blank" rel="noopener noreferrer"><span class="social-name">LinkedIn</span><span class="social-handle">in/nobir-hossen</span><span class="social-desc">Professional profile and posts</span><span aria-hidden="true">↗</span></a>
       <a class="social reveal" href="https://www.instagram.com/nobir.smm" target="_blank" rel="noopener noreferrer"><span class="social-name">Instagram</span><span class="social-handle">@nobir.smm</span><span class="social-desc">Reels and visual content</span><span aria-hidden="true">↗</span></a>
       <a class="social reveal" href="https://x.com/Nobir_smm" target="_blank" rel="noopener noreferrer"><span class="social-name">X</span><span class="social-handle">@Nobir_smm</span><span class="social-desc">Short posts and takes</span><span aria-hidden="true">↗</span></a>
@@ -320,9 +320,9 @@ def section_pages():
       <p class="lead reveal">Since February 2023, my work has stayed on one problem: expertise that stays invisible does not create conversations.</p>
       <p class="reveal">So I build the system around it: clear positioning, content people remember, proof people can check, and a path from attention to a real conversation. I build content systems that turn attention into trust &amp; client conversations.</p>
       <div class="about-stats reveal" aria-label="Current numbers">
-        <div><strong><span data-count="2.2" data-decimals="1" data-suffix="M">0</span></strong><span>Threads views</span><small>96 followers · Dec 2026</small></div>
-        <div><strong><span data-count="127">0</span></strong><span>Product orders</span><small>14.3% conversion</small></div>
-        <div><strong><span data-count="11">0</span></strong><span>Tools built</span><small>1 live API · open resources</small></div>
+        <div><strong><span data-count="2.6" data-decimals="1" data-suffix="M">2.6M</span></strong><span>Threads views</span><small>about 490 followers · 1 Nov–25 Dec 2026</small></div>
+        <div><strong><span data-count="127">127</span></strong><span>Product orders</span><small>14.3% conversion</small></div>
+        <div><strong><span data-count="11">11</span></strong><span>Tools built</span><small>1 live API · open resources</small></div>
       </div>
     </div>
   </div>
