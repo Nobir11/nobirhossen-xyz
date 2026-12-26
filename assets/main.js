@@ -4,6 +4,27 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  /* Signed-in nav state: hint cookie only (no identity). The server still
+     decides real access on /dashboard/ and /admin/. */
+  var navLogin = document.querySelector("[data-auth-nav]");
+  if (navLogin && /(?:^|;\s*)nh_signed_in=1(?:;|$)/.test(document.cookie)) {
+    navLogin.textContent = "Dashboard";
+    navLogin.setAttribute("href", "/dashboard/");
+    var navSignOut = document.createElement("button");
+    navSignOut.type = "button";
+    navSignOut.className = "nav-login nav-signout";
+    navSignOut.textContent = "Sign out";
+    navSignOut.addEventListener("click", function () {
+      if (navSignOut.disabled) return;
+      navSignOut.disabled = true;
+      navSignOut.textContent = "Signing out…";
+      fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
+        .catch(function () { return null; })
+        .then(function () { location.replace("/login/?signed_out=1"); });
+    });
+    navLogin.parentNode.insertBefore(navSignOut, navLogin.nextSibling);
+  }
+
   var nav = document.getElementById("nav");
   var progress = document.getElementById("progress-bar");
   function onScroll() {

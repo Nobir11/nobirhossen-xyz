@@ -4,14 +4,14 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_pages import page, write, marquee, cta_panel, ALL_RES, esc, theme_icon, how_strip
 
-VER = "20261225a"
+VER = "20261226a"
 
 def auth_page(path, title, desc, body):
     html = page(path, title, desc, body, "")
     html = html.replace('<meta name="robots" content="index,follow">',
                         '<meta name="robots" content="noindex,nofollow">')
-    html = html.replace("styles.css?v=20261225a", f"styles.css?v={VER}")
-    html = html.replace("main.js?v=20261225a", f"main.js?v={VER}")
+    html = html.replace("styles.css?v=20261226a", f"styles.css?v={VER}")
+    html = html.replace("main.js?v=20261226a", f"main.js?v={VER}")
     html = html.replace("</body>", f'<script src="/assets/auth.js?v={VER}" defer></script>\n</body>')
     return html
 
@@ -31,6 +31,7 @@ login_body = hero("Member login", 'Your resources,<br>one <span class="grad-text
     <span class="auth-badge">Members</span>
     <h2 class="auth-title">Sign in to continue</h2>
     <p class="auth-copy">Use any Google account. Your name, photo and email come from Google, verified on the server. We never see your Google password.</p>
+    <p id="login-signed-out" class="auth-success" role="status" hidden>You are signed out ✓ Sign in again any time below.</p>
     <div id="google-login" class="google-login" aria-label="Sign in with Google"></div>
     <p id="login-loading" class="auth-note" aria-live="polite">Loading Google sign-in…</p>
     <p id="login-error" class="auth-error" role="alert" hidden></p>
@@ -73,7 +74,10 @@ dash_body = f'''<section class="page-hero auth-hero"><div class="shell">
   <p class="eyebrow reveal-hero">Member dashboard</p>
   <div id="dashboard-root">
     <p id="dash-loading" class="auth-note" aria-live="polite">Checking your sign-in…</p>
-    <p id="dash-removed" class="auth-error" role="alert" hidden>This member account has been removed by the admin. Contact nobir.contact@gmail.com if you believe this is a mistake.</p>
+    <div id="dash-removed" class="auth-error" role="alert" hidden>
+      <p>This member account has been removed by the admin. Contact nobir.contact@gmail.com if you believe this is a mistake.</p>
+      <button id="dash-removed-logout" class="button button-dark" type="button">Sign out</button>
+    </div>
     <div id="dash-main" hidden>
       <div class="dash-head reveal-hero">
         <img id="dash-avatar" class="dash-avatar" alt="" width="72" height="72" referrerpolicy="no-referrer" hidden>
@@ -174,6 +178,7 @@ admin_body = f'''<section class="page-hero auth-hero"><div class="shell">
       <h2 class="auth-title">Access denied</h2>
       <p class="auth-copy">This system is only for the site admin. Your member dashboard has everything built for you.</p>
       <a class="button button-dark" href="/dashboard/">Go to member dashboard →</a>
+      <button id="admin-denied-logout" class="button button-line" type="button">Sign out</button>
     </div>
     <div id="admin-main" hidden>
       <p class="dash-meta">Signed in as <strong id="admin-email"></strong> · <span class="role-pill">Admin</span>

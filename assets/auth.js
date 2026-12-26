@@ -18,11 +18,30 @@
       });
     });
   }
-  function me() {
-    return api("/api/auth/me").then(function (r) { return r.ok ? r.data : null; }).catch(function () { return null; });
+  function meFull() {
+    return api("/api/auth/me").catch(function () { return { status: 0, ok: false, data: {} }; });
   }
-  function logout() {
-    return api("/api/auth/logout", { method: "POST" }).then(function () { location.href = "/"; });
+  function me() {
+    return meFull().then(function (r) { return r.ok ? r.data : null; });
+  }
+  function safeNext(value) {
+    return value === "/dashboard/" || value === "/admin/" ? value : "/dashboard/";
+  }
+  function logout(btn) {
+    if (btn) { btn.disabled = true; btn.textContent = "Signing out…"; }
+    return api("/api/auth/logout", { method: "POST" })
+      .catch(function () { return null; })
+      .then(function () {
+        // replace(), not href: Back must not restore a signed-in page.
+        location.replace("/login/?signed_out=1");
+      });
+  }
+  /* Back/forward cache must never resurrect a signed-in (or signed-out)
+     auth page after sign-out / sign-in: reload so the server decides. */
+  if ($("#google-login") || $("#dashboard-root") || $("#admin-root")) {
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) location.reload();
+    });
   }
   window.NHAuth = { me: me, logout: logout };
 
@@ -47,11 +66,28 @@
   /* ---------- Login page: OAuth redirect flow, no third-party script ---------- */
   var loginBox = $("#google-login");
   if (loginBox) {
+    var loginBtn = null;
+    var query = new URLSearchParams(location.search);
+    var nextPath = safeNext(query.get("next"));
+    try {
+      var storedNext = sessionStorage.getItem("nh-next");
+      if (storedNext) nextPath = safeNext(storedNext);
+    } catch (e) {}
+    if (query.get("signed_out") === "1") {
+      var outNote = $("#login-signed-out");
+      if (outNote) outNote.hidden = false;
+      history.replaceState(null, "", location.pathname);
+    }
     function showError(msg) {
       $("#login-loading").hidden = true;
       var e = $("#login-error");
       e.textContent = msg;
       e.hidden = false;
+      if (loginBtn) {
+        loginBtn.disabled = false;
+        var label = loginBtn.querySelector("span");
+        if (label) label.textContent = "Sign in with Google";
+      }
     }
     function randomNonce() {
       var a = new Uint8Array(16);
@@ -59,66 +95,100 @@
       else a.forEach(function (_, i) { a[i] = Math.floor(Math.random() * 256); });
       return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
     }
-    function verifyCredential(credential) {
+    function renderButton(cfg) {
+      if (loginBtn) { loginBtn.disabled = false; return; }
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "google-btn";
+      btn.innerHTML =
+        '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">' +
+        '<path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>' +
+        '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>' +
+        '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>' +
+        '<path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>' +
+        "<span>Sign in with Google</span>";
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        var label = btn.querySelector("span");
+        if (label) label.textContent = "Opening Google…";
+        var nonce = randomNonce(), state = randomNonce();
+        try {
+          sessionStorage.setItem("nh-oauth-nonce", nonce);
+          sessionStorage.setItem("nh-oauth-state", state);
+          sessionStorage.setItem("nh-next", nextPath);
+        } catch (e) {}
+        var params = new URLSearchParams({
+          client_id: cfg.clientId,
+          redirect_uri: location.origin + "/login/",
+          response_type: "id_token",
+          scope: "openid email profile",
+          nonce: nonce, state: state, prompt: "select_account",
+        });
+        location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + params.toString();
+      });
+      loginBtn = btn;
+      loginBox.appendChild(btn);
+      $("#login-loading").hidden = true;
+    }
+    function loadButton() {
+      return api("/api/auth/config").then(function (r) {
+        var cfg = r.data || {};
+        if (!cfg.configured || !cfg.clientId) {
+          $("#login-setup").hidden = false;
+          $("#login-loading").hidden = true;
+          return;
+        }
+        renderButton(cfg);
+      }).catch(function () {
+        showError("Sign-in could not load. Check your connection and reload this page.");
+      });
+    }
+    function verifyCredential(credential, nonce) {
       $("#login-loading").textContent = "Verifying with Google…";
       $("#login-loading").hidden = false;
-      api("/api/auth/google", { body: { credential: credential } }).then(function (r) {
-        if (r.ok) { location.href = "/dashboard/"; return; }
-        if (r.data && r.data.error === "account_removed") {
-          showError(r.data.message || "This member account has been removed by the admin.");
-        } else {
-          showError("Sign-in could not be verified. Please try again.");
+      if (loginBtn) loginBtn.disabled = true;
+      api("/api/auth/google", { body: { credential: credential, nonce: nonce || null } }).then(function (r) {
+        if (r.ok) {
+          try { sessionStorage.removeItem("nh-next"); } catch (e) {}
+          location.replace(nextPath);
+          return;
         }
-      }).catch(function () { showError("Sign-in could not be verified. Please try again."); });
+        /* Never a dead end: show the reason AND bring the button back. */
+        showError((r.data && r.data.message) ||
+          (r.data && r.data.error === "account_removed"
+            ? "This member account has been removed by the admin."
+            : "Sign-in could not be verified. Please try again."));
+        loadButton();
+      }).catch(function () {
+        showError("Sign-in could not be verified. Check your connection and try again.");
+        loadButton();
+      });
     }
     var frag = new URLSearchParams(location.hash.replace(/^#/, ""));
     if (frag.get("id_token") || frag.get("error")) {
       var idToken = frag.get("id_token");
-      var expectedState = null;
-      try { expectedState = sessionStorage.getItem("nh-oauth-state"); } catch (e) {}
+      var expectedState = null, expectedNonce = null;
+      try {
+        expectedState = sessionStorage.getItem("nh-oauth-state");
+        expectedNonce = sessionStorage.getItem("nh-oauth-nonce");
+      } catch (e) {}
       try { sessionStorage.removeItem("nh-oauth-state"); sessionStorage.removeItem("nh-oauth-nonce"); } catch (e) {}
       history.replaceState(null, "", location.pathname);
-      if (!idToken) showError("Google sign-in was cancelled or failed. Please try again.");
-      else if (expectedState && frag.get("state") !== expectedState) showError("Sign-in could not be verified. Please try again.");
-      else verifyCredential(idToken);
+      if (!idToken) {
+        showError("Google sign-in was cancelled. Tap Sign in with Google to try again.");
+        loadButton();
+      } else if (expectedState && frag.get("state") !== expectedState) {
+        showError("Sign-in could not be verified. Please try again.");
+        loadButton();
+      } else verifyCredential(idToken, expectedNonce);
     } else {
-      me().then(function (data) {
-        if (data && data.user) { location.href = "/dashboard/"; return; }
-        api("/api/auth/config").then(function (r) {
-          var cfg = r.data || {};
-          if (!cfg.configured || !cfg.clientId) {
-            $("#login-setup").hidden = false;
-            $("#login-loading").hidden = true;
-            return;
-          }
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "google-btn";
-          btn.innerHTML =
-            '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">' +
-            '<path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>' +
-            '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>' +
-            '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>' +
-            '<path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>' +
-            "<span>Sign in with Google</span>";
-          btn.addEventListener("click", function () {
-            var nonce = randomNonce(), state = randomNonce();
-            try { sessionStorage.setItem("nh-oauth-nonce", nonce); sessionStorage.setItem("nh-oauth-state", state); } catch (e) {}
-            var params = new URLSearchParams({
-              client_id: cfg.clientId,
-              redirect_uri: location.origin + "/login/",
-              response_type: "id_token",
-              scope: "openid email profile",
-              nonce: nonce, state: state, prompt: "select_account",
-            });
-            location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + params.toString();
-          });
-          loginBox.appendChild(btn);
-          $("#login-loading").hidden = true;
-        }).catch(function () {
-          $("#login-loading").hidden = true;
-          $("#login-setup").hidden = false;
-        });
+      meFull().then(function (r) {
+        if (r.ok && r.data.user) { location.replace(nextPath); return; }
+        if (r.status === 403) {
+          showError("This member account has been removed by the admin. You can sign in with a different Google account below.");
+        }
+        loadButton();
       });
     }
   }
@@ -126,8 +196,20 @@
   /* ---------- Member dashboard + profile ---------- */
   var dash = $("#dashboard-root");
   if (dash) {
-    me().then(function (data) {
-      if (!data || !data.user) { location.href = "/login/"; return; }
+    var removedLogout = $("#dash-removed-logout");
+    if (removedLogout) removedLogout.addEventListener("click", function () { logout(removedLogout); });
+    meFull().then(function (r) {
+      if (r.status === 403) {
+        $("#dash-loading").hidden = true;
+        $("#dash-removed").hidden = false;
+        return;
+      }
+      if (r.status === 0) {
+        $("#dash-loading").textContent = "Connection problem. Check your internet, then reload this page.";
+        return;
+      }
+      var data = r.ok ? r.data : null;
+      if (!data || !data.user) { location.replace("/login/?next=/dashboard/"); return; }
       var u = data.user;
       $("#dash-loading").hidden = true;
       $("#dash-main").hidden = false;
@@ -138,7 +220,8 @@
       $("#dash-role").textContent = u.role === "admin" ? "Admin + Member" : "Member";
       /* Admin link exists ONLY for admin role. Normal members never see it. */
       if (u.role === "admin") $("#dash-admin-link").hidden = false;
-      $("#dash-logout").addEventListener("click", logout);
+      var dashLogout = $("#dash-logout");
+      dashLogout.addEventListener("click", function () { logout(dashLogout); });
 
       var avatarImg = $("#dash-avatar");
       var avatarFallback = document.createElement("span");
@@ -458,9 +541,11 @@
           : '<p class="auth-note">No invites yet.</p>';
       }).catch(function () {});
     }
+    var deniedLogout = $("#admin-denied-logout");
+    if (deniedLogout) deniedLogout.addEventListener("click", function () { logout(deniedLogout); });
     api("/api/auth/admin").then(function (r) {
+      if (r.status === 401) { location.replace("/login/?next=/admin/"); return; }
       $("#admin-loading").hidden = true;
-      if (r.status === 401) { location.href = "/login/"; return; }
       if (r.status !== 200) { $("#admin-denied").hidden = false; return; }
       $("#admin-main").hidden = false;
       $("#admin-email").textContent = r.data.admin.email;
@@ -477,7 +562,8 @@
       row("#sys-email", sys.emailSendingSet ? "Connected ✓" : "Not connected — invites queue", sys.emailSendingSet);
       row("#sys-allowlist", sys.adminAllowlistSet ? "Yes" : "No", sys.adminAllowlistSet);
       row("#sys-tools", sys.tools + " tools · " + sys.resources + " resources", true);
-      $("#admin-logout").addEventListener("click", logout);
+      var adminLogout = $("#admin-logout");
+      adminLogout.addEventListener("click", function () { logout(adminLogout); });
       api("/api/status").then(function (st) {
         row("#sys-status", st.data.status + " · " + st.data.tools + " tools", st.ok);
       }).catch(function () { row("#sys-status", "unreachable", false); });
@@ -516,8 +602,7 @@
         }).catch(function () { $("#invite-result").textContent = "Failed. Please try again."; });
       });
     }).catch(function () {
-      $("#admin-loading").hidden = true;
-      $("#admin-denied").hidden = false;
+      $("#admin-loading").textContent = "Connection problem. Check your internet, then reload this page.";
     });
   }
 })();

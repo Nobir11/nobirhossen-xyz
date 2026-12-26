@@ -767,3 +767,12 @@ img,svg,video{max-width:100%}
  .nav nav.open .nav-login{display:flex!important;color:var(--ink)!important;opacity:1!important}
  .nav nav.open .nav-cta{display:flex!important;color:#fff!important;opacity:1!important}
 }
+
+/* Auth cycle polish (2026-12-26): clear states, no dead ends */
+.google-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.button:disabled{opacity:.65;cursor:wait}
+#login-signed-out{margin:0 0 16px}
+.nav-signout{font:inherit;color:inherit;cursor:pointer}
+.nav nav.open .nav-signout{display:flex!important;justify-content:center;width:100%}
+#dash-removed p{margin:0 0 14px}
+#admin-denied .button{margin:4px 6px 4px 0}

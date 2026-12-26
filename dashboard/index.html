@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=20261225b">
+<link rel="stylesheet" href="/assets/styles.css?v=20261226a">
 
 </head>
 <body id="top">
@@ -48,7 +48,10 @@
   <p class="eyebrow reveal-hero">Member dashboard</p>
   <div id="dashboard-root">
     <p id="dash-loading" class="auth-note" aria-live="polite">Checking your sign-in…</p>
-    <p id="dash-removed" class="auth-error" role="alert" hidden>This member account has been removed by the admin. Contact nobir.contact@gmail.com if you believe this is a mistake.</p>
+    <div id="dash-removed" class="auth-error" role="alert" hidden>
+      <p>This member account has been removed by the admin. Contact nobir.contact@gmail.com if you believe this is a mistake.</p>
+      <button id="dash-removed-logout" class="button button-dark" type="button">Sign out</button>
+    </div>
     <div id="dash-main" hidden>
       <div class="dash-head reveal-hero">
         <img id="dash-avatar" class="dash-avatar" alt="" width="72" height="72" referrerpolicy="no-referrer" hidden>
@@ -241,7 +244,7 @@
   <div class="shell footer-fine"><span>© <span data-year>2026</span> Nobir Hossen</span><span>Content systems that turn attention into trust &amp; client conversations.</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/main.js?v=20261225a" defer></script>
-<script src="/assets/auth.js?v=20261225a" defer></script>
+<script src="/assets/main.js?v=20261226a" defer></script>
+<script src="/assets/auth.js?v=20261226a" defer></script>
 </body>
 </html>
